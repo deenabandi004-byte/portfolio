@@ -8,6 +8,8 @@ export default {
   draft: true,
   oneLiner: "An agentic customer support system for Offerloop. Description coming.", // TODO
   status: "Draft",
+  started: "2026",
+  platforms: ["internal"],
   role: "Builder",
   period: "2026",
   links: { live: "", repo: "", store: "" },

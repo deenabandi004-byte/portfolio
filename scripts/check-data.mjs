@@ -17,6 +17,8 @@ for (const p of PROJECTS) {
   if (!groupIds.has(p.group)) errors.push(`${p.id}: unknown group ${p.group}`);
   for (const k of ["title", "oneLiner", "status", "color"]) if (!p[k]) errors.push(`${p.id}: missing ${k}`);
   if (!("logo" in p)) errors.push(`${p.id}: logo must be set (an import or null)`);
+  if (!p.started) errors.push(`${p.id}: missing started`);
+  if (!Array.isArray(p.platforms) || !p.platforms.length) errors.push(`${p.id}: platforms must be a non-empty array`);
   if (!p.links || !["live", "repo", "store"].every((k) => typeof p.links[k] === "string")) errors.push(`${p.id}: links must have live/repo/store strings`);
   for (const part of p.parts || []) if (!part.id || !part.label || !part.lead || !Array.isArray(part.points)) errors.push(`${p.id}: part ${part.id} incomplete`);
   for (const g of p.gallery || []) if (!["image", "video"].includes(g.type) || !g.src) errors.push(`${p.id}: bad gallery item`);

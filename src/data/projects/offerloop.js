@@ -1,4 +1,4 @@
-import logo from "../../assets/offerlooplogo.png";
+import logo from "../../assets/projects/offerloop/icon.png";
 import ext from "../../assets/chromeextension.png";
 import prompt from "../../assets/findpeopleprompt.png";
 import results from "../../assets/spreadsheetoloop.png";
@@ -12,7 +12,9 @@ export default {
   color: "#4F8EF7",
   logo,
   oneLiner: "An AI job-search assistant for college students. Finds the jobs, applies, emails the right people, preps for interviews.",
-  status: "Live · 840 users",
+  status: "Live · 8,000+ users",
+  started: "Aug 2025",
+  platforms: ["web", "ios", "extension", "mcp", "site"],
   role: "Co-Founder & CEO",
   period: "Aug 2025 – Present",
   links: { live: "https://offerloop.ai", repo: "", store: "" },
@@ -58,12 +60,12 @@ export default {
   ],
   outcomes: {
     metrics: [
-      { label: "Active users", value: "840" },
-      { label: "Paying users", value: "213" },
+      { label: "Users", value: "8,000+" },
+      { label: "Raised", value: "$55K" },
       { label: "MRR", value: "$4,500" },
       { label: "Free to paid", value: "20%" },
     ],
-    summary: "First of 255 startups at the New Venture Seed Competition, with $35,000 in grant funding. UC Berkeley LAUNCH Accelerator, Spring 2026. Three-person founding team; I run product, pricing and go-to-market.",
+    summary: "8,000+ users and $55,000 raised. First of 255 startups at the New Venture Seed Competition. UC Berkeley LAUNCH Accelerator, Spring 2026. Three-person founding team; I run product, pricing and go-to-market.",
   },
   details: {
     problem: "Students were juggling LinkedIn, spreadsheets and Gmail with no single workflow: find a person, write a cold email from scratch, remember who you contacted.",

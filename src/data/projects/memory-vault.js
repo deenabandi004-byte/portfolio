@@ -8,6 +8,8 @@ export default {
   draft: true,
   oneLiner: "A vault of PostHog session recordings and customer complaints, structured like a knowledge graph, so Claude answers support with real context.",
   status: "Draft",
+  started: "2026",
+  platforms: ["internal"],
   role: "Builder",
   period: "2026",
   links: { live: "", repo: "", store: "" },

@@ -7,6 +7,7 @@ import Reveal from "../components/Reveal.jsx";
 import StatusPill from "../components/StatusPill.jsx";
 import Logo from "../components/Logo.jsx";
 import Arrow from "../components/Arrow.jsx";
+import Platforms from "../components/Platforms.jsx";
 import Tabs from "../components/Tabs.jsx";
 import Outcomes from "../components/Outcomes.jsx";
 import Details from "../components/Details.jsx";
@@ -53,7 +54,7 @@ export default function Project() {
         <Reveal delay={40}>
           <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap", marginBottom: 14 }}>
             <span style={{ fontFamily: FONTS.mono, fontSize: 11, color: project.color, textTransform: "uppercase", letterSpacing: "0.12em" }}>
-              {numberOf(project.id)} · {group?.title} · {project.role} · {project.period}
+              {numberOf(project.id)} · {group?.title} · {project.role} · Started {project.started}
             </span>
             <StatusPill text={project.status} color={project.color} />
             {project.draft && project.status !== "Draft" && <StatusPill text="Draft" color="#9CA3AF" />}
@@ -67,6 +68,9 @@ export default function Project() {
         </Reveal>
         <Reveal delay={160}>
           <p style={{ fontFamily: FONTS.sora, fontSize: 19, color: "rgba(255,255,255,0.5)", margin: "16px 0 0", maxWidth: 720, lineHeight: 1.5 }}>{project.oneLiner}</p>
+        </Reveal>
+        <Reveal delay={190}>
+          <div style={{ marginTop: 20 }}><Platforms keys={project.platforms} size="m" /></div>
         </Reveal>
         {buttons.length > 0 && (
           <Reveal delay={220}>

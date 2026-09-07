@@ -6,7 +6,7 @@ export default function Logo({ project, size = 44, radius = 11 }) {
   if (project.logo) {
     return (
       <span style={{ ...box, background: "rgba(255,255,255,0.05)" }}>
-        <img src={project.logo} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        <img src={project.logo} alt="" style={{ width: "100%", height: "100%", objectFit: project.logoFit || "cover", padding: project.logoFit === "contain" ? Math.round(size * 0.12) : 0, boxSizing: "border-box", background: project.logoFit === "contain" ? (project.logoBg || "#0f0f10") : undefined }} />
       </span>
     );
   }

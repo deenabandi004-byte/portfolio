@@ -9,12 +9,12 @@ export const LINKS = {
 export const HERO = {
   eyebrow: "Nicholas Wittig · USC Marshall '27 · Los Angeles",
   headline: ["I build products,", "then get them into people's hands."],
-  bio: "Co-founder and CEO of Offerloop, an AI job-search assistant for college students with 840 active users and $4.5K in monthly revenue. Now building Crosspost, which lists an item on eleven marketplaces at once. Along the way I keep building the tools that market and run those businesses. B.B.A. and M.S. in Applied Data Science at USC Marshall.",
+  bio: "Co-founder and CEO of Offerloop, an AI job-search assistant for college students with 8,000+ users and $55K raised. Now building Crosspost, which lists an item on eleven marketplaces at once. Along the way I keep building the tools that market and run those businesses. B.B.A. and M.S. in Applied Data Science at USC Marshall.",
 };
 
 export const NUMBERS = [
-  { label: "Active users on Offerloop", value: 840 },
-  { label: "Monthly revenue", value: 4.5, prefix: "$", suffix: "K", decimals: 1 },
+  { label: "Users on Offerloop", value: 8000, suffix: "+" },
+  { label: "Raised for Offerloop", value: 55, prefix: "$", suffix: "K" },
   { label: "Marketplaces Crosspost posts to", value: 11 },
   { label: "Projects on this page", value: 8 },
 ];
@@ -27,7 +27,7 @@ export const GROUPS = [
 
 export const ABOUT = {
   paragraphs: [
-    "I'm a junior at USC Marshall doing a B.B.A. and an M.S. in Applied Data Science, and I've spent the last year running Offerloop with two co-founders: an AI job-search assistant for college students that grew to 840 active users and $4,500 in monthly revenue, won first of 255 startups at the New Venture Seed Competition, and got into the UC Berkeley LAUNCH Accelerator.",
+    "I'm a junior at USC Marshall doing a B.B.A. and an M.S. in Applied Data Science, and I've spent the last year running Offerloop with two co-founders: an AI job-search assistant for college students that grew past 8,000 users, raised $55,000, won first of 255 startups at the New Venture Seed Competition, and got into the UC Berkeley LAUNCH Accelerator.",
     "The pattern I keep repeating is building the thing, then building the tools around it. Offerloop needed marketing, so I built a sixteen-agent system to write and post, then a dashboard to watch what it did, then an ad studio to make the videos. Support needed context, so I started structuring recordings and complaints into something Claude can read. Crosspost came from the same instinct pointed at resellers.",
     "Before this: a renovation business that did $132,000 across twenty projects, a tutoring non-profit that put 43 tutors in front of 500 students, and a summer validating 1.5 billion records at People Data Labs.",
   ],

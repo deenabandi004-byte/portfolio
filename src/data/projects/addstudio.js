@@ -7,6 +7,8 @@ export default {
   logo: null, // TODO real mark; a lettermark renders until then
   oneLiner: "Prompt-driven ad videos for Offerloop: real screen recordings, generated hooks and voiceover, rendered with Remotion.",
   status: "Internal · in use",
+  started: "Jul 2026",
+  platforms: ["shortcut", "site", "internal"],
   role: "Builder",
   period: "2026",
   links: { live: "", repo: "", store: "" },

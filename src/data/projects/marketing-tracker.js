@@ -8,6 +8,8 @@ export default {
   logo: null, // TODO real mark; a lettermark renders until then
   oneLiner: "The internal dashboard the three co-founders use to watch every marketing channel, the email list, spend, and the content pipeline.",
   status: "Internal · daily use",
+  started: "Jun 2026",
+  platforms: ["internal", "web"],
   role: "Builder",
   period: "2025 – Present",
   links: { live: "", repo: "", store: "" },
