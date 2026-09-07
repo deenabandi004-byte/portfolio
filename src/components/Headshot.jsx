@@ -5,7 +5,7 @@ import headshotImg from "../assets/headshot.png";
 const MotionDiv = motion.div;
 
 // Soft edges so the photo sits in the page instead of on it.
-const MASK = "radial-gradient(ellipse 62% 66% at 50% 42%, #000 46%, rgba(0,0,0,0.55) 72%, transparent 100%)";
+const MASK = "radial-gradient(ellipse 58% 60% at 50% 40%, #000 22%, rgba(0,0,0,0.85) 42%, rgba(0,0,0,0.45) 62%, rgba(0,0,0,0.12) 82%, transparent 100%)";
 
 // Black and white by default, colour on hover, slight parallax on scroll.
 export default function Headshot({ size = 520, parallax = true }) {
@@ -26,7 +26,7 @@ export default function Headshot({ size = 520, parallax = true }) {
       <img
         src={headshotImg}
         alt="Nicholas Wittig"
-        style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", filter: hover ? "grayscale(0) contrast(1)" : "grayscale(1) contrast(1.08)", transition: "filter 0.6s ease" }}
+        style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", filter: hover ? "grayscale(0) contrast(1) brightness(1)" : "grayscale(1) contrast(1.05) brightness(0.92)", transition: "filter 0.6s ease" }}
       />
     </MotionDiv>
   );

@@ -36,7 +36,7 @@ export default function Home() {
   return (
     <>
       <section ref={heroRef} className="hero-section" style={{ minHeight: "100vh", display: "flex", flexDirection: "column", justifyContent: "center", padding: "clamp(24px, 4vw, 40px)", position: "relative" }}>
-        <div className="hero-grid" style={{ maxWidth: 1200, margin: "0 auto", width: "100%", display: "grid", gridTemplateColumns: "1fr minmax(0, 520px)", gap: "clamp(40px, 6vw, 96px)", alignItems: "center" }}>
+        <div className="hero-grid" style={{ maxWidth: 1200, margin: "0 auto", width: "100%", display: "grid", gridTemplateColumns: "1fr minmax(0, 600px)", gap: "clamp(24px, 4vw, 64px)", alignItems: "center" }}>
           <div style={{ minWidth: 0 }}>
             <Reveal delay={0}>
               <div style={{ ...MONO_LABEL, fontSize: 12, letterSpacing: "0.15em", color: "rgba(255,255,255,0.35)", marginBottom: 28 }}>{HERO.eyebrow}</div>
@@ -61,7 +61,7 @@ export default function Home() {
             </Reveal>
           </div>
           <Reveal delay={120}>
-            <Headshot size={520} />
+            <Headshot size={600} />
           </Reveal>
         </div>
         <div className="scroll-hint" style={{ position: "absolute", bottom: 28, left: "50%", transform: "translateX(-50%)", display: "flex", flexDirection: "column", alignItems: "center", gap: 10, pointerEvents: "none" }}>
