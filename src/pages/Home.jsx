@@ -42,8 +42,8 @@ export default function Home() {
               <div style={{ ...MONO_LABEL, fontSize: 12, letterSpacing: "0.15em", color: "rgba(255,255,255,0.35)", marginBottom: 28 }}>{HERO.eyebrow}</div>
             </Reveal>
             <Reveal delay={80}>
-              <h1 style={{ fontFamily: FONTS.sora, fontSize: "clamp(42px, 5.4vw, 70px)", fontWeight: 800, letterSpacing: "-0.04em", lineHeight: 1.02, margin: 0 }}>
-                {HERO.headline[0]}
+              <h1 style={{ fontFamily: FONTS.sora, fontSize: "clamp(40px, 4.8vw, 64px)", fontWeight: 800, letterSpacing: "-0.04em", lineHeight: 1.02, margin: 0 }}>
+                <span className="hero-line1">{HERO.headline[0]}</span>
                 <br />
                 <span style={{ color: "rgba(255,255,255,0.3)" }}>{HERO.headline[1]}</span>
               </h1>
