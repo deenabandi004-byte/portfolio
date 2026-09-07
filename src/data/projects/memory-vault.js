@@ -1,0 +1,18 @@
+
+export default {
+  id: "memory-vault",
+  title: "Memory Vault",
+  group: "customer",
+  color: "#A78BFA",
+  logo: null, // TODO real mark; a lettermark renders until then
+  draft: true,
+  oneLiner: "A vault of PostHog session recordings and customer complaints, structured like a knowledge graph, so Claude answers support with real context.",
+  status: "Draft",
+  role: "Builder",
+  period: "2026",
+  links: { live: "", repo: "", store: "" },
+  parts: [],
+  outcomes: { metrics: [], summary: "" },
+  details: null,
+  gallery: [],
+};

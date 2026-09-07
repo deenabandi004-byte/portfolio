@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Nicholas Wittig – Resume</title>
+<style>
+  @page { size: Letter; margin: 0.3in 0.5in; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #111;
+    font-size: 9pt;
+    line-height: 1.2;
+  }
+  a { color: inherit; text-decoration: none; }
+  header { text-align: center; margin-bottom: 4pt; }
+  h1 { font-size: 17pt; letter-spacing: 0.04em; margin: 0 0 3pt; font-weight: 700; text-transform: uppercase; }
+  .contact { font-size: 9pt; color: #222; }
+  .contact span + span::before { content: "  ·  "; color: #888; }
+  h2 {
+    font-size: 10pt; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700;
+    border-bottom: 1px solid #111; padding-bottom: 1pt; margin: 5.5pt 0 3pt;
+  }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
+  .row .l { font-weight: 700; }
+  .row .r { font-size: 9pt; color: #333; white-space: nowrap; }
+  .sub { display: flex; justify-content: space-between; font-style: italic; color: #333; font-size: 9pt; margin-bottom: 1pt; }
+  .entry { margin-bottom: 3pt; }
+  ul { margin: 1pt 0 0; padding-left: 13pt; }
+  li { margin: 0 0 0.4pt; }
+  .skills p { margin: 0 0 2pt; }
+  .skills b { font-weight: 700; }
+  .muted { color: #444; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Nicholas Wittig</h1>
+  <div class="contact">
+    <span>Los Angeles, CA</span>
+    <span><a href="mailto:nwittig@usc.edu">nwittig@usc.edu</a></span>
+    <span><a href="https://www.linkedin.com/in/nicholas-wittig/">linkedin.com/in/nicholas-wittig</a></span>
+    <span><a href="https://github.com/nwittig42">github.com/nwittig42</a></span>
+  </div>
+</header>
+
+<h2>Education</h2>
+<div class="entry">
+  <div class="row"><span class="l">University of Southern California, Marshall School of Business</span><span class="r">Expected May 2027</span></div>
+  <div class="sub"><span>B.B.A. and M.S. in Applied Data Science (progressive degree) · GPA 3.58</span><span>Los Angeles, CA</span></div>
+  <ul>
+    <li><b>Awards:</b> Komula Endowed Scholarship; Seal of Biliteracy in Spanish · <b>Involvement:</b> Impact Investing Group, Global Investing Society, Data SC, CMAA, USC Men's Soccer</li>
+  </ul>
+</div>
+
+<h2>Experience</h2>
+
+<div class="entry">
+  <div class="row"><span class="l">Offerloop.ai</span><span class="r">Aug 2025 – Present</span></div>
+  <div class="sub"><span>Co-Founder and CEO · UC Berkeley LAUNCH Accelerator</span><span>Los Angeles, CA</span></div>
+  <ul>
+    <li>Grew an AI job-search assistant for college students to <b>840 active users, 213 paying, and $4,500 MRR</b>, with 20% of free users converting to paid.</li>
+    <li>Won <b>1st place of 255 startups</b> at the New Venture Seed Competition ($35,000 in grant funding); admitted to the UC Berkeley LAUNCH Accelerator.</li>
+    <li>Built the product: agentic workflows that search 1.5B+ profiles and draft personalized outreach straight into Gmail (search to sent in under two minutes), plus a <b>Manifest V3 Chrome extension</b> published to the Chrome Web Store after multiple compliance reviews.</li>
+    <li>Built a <b>16-agent AI marketing system</b> (Next.js, Claude API, Firestore, Telegram) that writes, posts and reports across Reddit, SEO, email and social: 10K+ site visits, 3,000+ sign-ups, 3,200+ Reddit threads, 72.5K TikTok views, replacing ~40 hours/week of manual work.</li>
+    <li>Ran 50+ customer discovery interviews and shipped 100+ product iterations; set Free/Pro/Elite pricing and packaging and led go-to-market for a three-person founding team.</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <div class="row"><span class="l">Crosspost</span><span class="r">2026 – Present</span></div>
+  <div class="sub"><span>Founder and Builder · in development, core product working</span><span>Los Angeles, CA</span></div>
+  <ul>
+    <li>Building a reseller tool that photographs an item once and lists it on <b>11 marketplaces</b> at the same time; Claude drafts the listing, researches the price, and negotiates with buyers from a single inbox.</li>
+    <li>Designed a split architecture for the nine marketplaces with no public API: posting steps live as JSON on the server and a Chrome extension executes them inside the user's own signed-in session, so passwords never leave the device and form changes are a server-side fix.</li>
+    <li>Shipped ~7,200 lines of Python (Flask, Firestore, GCS) across 38 modules with 637 tests, a React 19 / TypeScript web app, and a React Native phone app; billing through Stripe and RevenueCat.</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <div class="row"><span class="l">People Data Labs</span><span class="r">May 2025 – Aug 2025</span></div>
+  <div class="sub"><span>Data Analyst Intern</span><span>Los Angeles, CA</span></div>
+  <ul>
+    <li>Validated 1.5B+ people and company records across production pipelines for accuracy, completeness and consistency.</li>
+    <li>Supported 20+ enterprise clients with SQL query design, cutting average query turnaround by 30%; wrote 10+ documentation and query-optimization guides with three cross-functional teams.</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <div class="row"><span class="l">Wittig Restoration</span><span class="r">May 2023 – Jul 2024</span></div>
+  <div class="sub"><span>Founder and CEO</span><span>Lake Oswego, OR</span></div>
+  <ul>
+    <li>Founded and ran a renovation business: 20+ projects and $132,000 in revenue, handling vendor negotiation, hiring and QuickBooks financials.</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <div class="row"><span class="l">Education Bear</span><span class="r">Aug 2021 – Jun 2023</span></div>
+  <div class="sub"><span>Co-Founder and Program Director</span><span>Portland, OR</span></div>
+  <ul>
+    <li>Co-founded a certified non-profit; recruited 43 tutors who served 500+ under-resourced students with free academic and college-prep support over two school years.</li>
+  </ul>
+</div>
+
+<h2>Projects</h2>
+<div class="entry">
+  <div class="row"><span class="l">Revler · social discovery app for live events</span><span class="r">2025</span></div>
+  <ul>
+    <li>Built and published a React Native app to the Apple App Store; partnered with Watershed Music Festival for a live pilot. 1,000+ downloads and 74 connections made at events before a deliberate post-season sunset.</li>
+  </ul>
+</div>
+
+<h2>Leadership</h2>
+<div class="entry">
+  <div class="row"><span class="l">Impact Investing Group at USC · Project Manager</span><span class="r">Sep 2024 – Dec 2025</span></div>
+  <ul>
+    <li>Led due diligence on four small businesses and managed $31,000 in Kiva microloan allocations with data-driven funding recommendations.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><span class="l">Sigma Alpha Mu · Treasurer</span><span class="r">Aug 2024 – May 2025</span></div>
+  <ul>
+    <li>Managed an $840,000 annual chapter budget: dues from 100+ members, reporting, and allocation across operations, events and national obligations.</li>
+  </ul>
+</div>
+
+<h2>Skills</h2>
+<div class="skills">
+  <p><b>Languages:</b> Python, SQL, JavaScript / TypeScript, Java, C++</p>
+  <p><b>Build:</b> React, React Native / Expo, Next.js, Flask, Firebase / Firestore, Chrome extensions (MV3), Stripe, Claude and OpenAI APIs, agentic workflow design</p>
+  <p><b>Tools:</b> Figma, Salesforce CRM, Excel, QuickBooks · <b>Language:</b> Spanish (Seal of Biliteracy)</p>
+</div>
+
+</body>
+</html>
