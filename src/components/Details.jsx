@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import TechPill from "./TechPill.jsx";
+import Arrow from "./Arrow.jsx";
 import { FONTS, BODY_TEXT, MONO_LABEL, EASE } from "../styles/tokens.js";
 
 const MotionDiv = motion.div;
@@ -26,7 +27,7 @@ export default function Details({ details, color }) {
         aria-expanded={open}
         style={{ all: "unset", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 10, padding: "12px 18px", borderRadius: 10, border: `1px solid ${color}55`, background: open ? `${color}18` : "transparent", fontFamily: FONTS.sora, fontSize: 13, fontWeight: 600, color: "#fff", transition: "background 0.2s ease" }}
       >
-        {open ? "Less" : "More about how it works"} <span style={{ color, fontFamily: FONTS.mono }}>{open ? "↑" : "↓"}</span>
+        {open ? "Less" : "More about how it works"} <Arrow dir={open ? "up" : "down"} size={15} style={{ color }} />
       </button>
       <AnimatePresence initial={false}>
         {open && (

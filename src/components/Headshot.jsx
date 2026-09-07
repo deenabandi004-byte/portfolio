@@ -4,6 +4,9 @@ import headshotImg from "../assets/headshot.png";
 
 const MotionDiv = motion.div;
 
+// Soft edges so the photo sits in the page instead of on it.
+const MASK = "radial-gradient(ellipse 62% 66% at 50% 42%, #000 46%, rgba(0,0,0,0.55) 72%, transparent 100%)";
+
 // Black and white by default, colour on hover, slight parallax on scroll.
 export default function Headshot({ size = 520, parallax = true }) {
   const reduce = useReducedMotion();
@@ -18,7 +21,7 @@ export default function Headshot({ size = 520, parallax = true }) {
       className="headshot"
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
-      style={{ y, scale, width: "100%", maxWidth: size, aspectRatio: "1 / 1", borderRadius: 24, overflow: "hidden", border: "1px solid rgba(255,255,255,0.1)", boxShadow: "0 24px 80px rgba(0,0,0,0.45)" }}
+      style={{ y, scale, width: "100%", maxWidth: size, aspectRatio: "1 / 1", overflow: "hidden", WebkitMaskImage: MASK, maskImage: MASK }}
     >
       <img
         src={headshotImg}

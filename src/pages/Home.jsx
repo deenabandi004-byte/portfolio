@@ -5,6 +5,7 @@ import CountUp from "../components/CountUp.jsx";
 import MetricCard from "../components/MetricCard.jsx";
 import GroupHeader from "../components/GroupHeader.jsx";
 import ProjectCard from "../components/ProjectCard.jsx";
+import Arrow from "../components/Arrow.jsx";
 import { useAccentOnView } from "../context/accent.js";
 import { HERO, NUMBERS, GROUPS, LINKS } from "../data/site.js";
 import { PROJECTS, numberOf } from "../data/projects/index.js";
@@ -52,10 +53,10 @@ export default function Home() {
             </Reveal>
             <Reveal delay={240}>
               <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
-                <a href={LINKS.email} style={BUTTON_PRIMARY}>Get in touch →</a>
-                <a href={LINKS.resume} target="_blank" rel="noopener noreferrer" style={BUTTON_GHOST}>Resume ↓</a>
-                <a href={LINKS.github} target="_blank" rel="noopener noreferrer" style={BUTTON_GHOST}>GitHub ↗</a>
-                <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer" style={BUTTON_GHOST}>LinkedIn ↗</a>
+                <a href={LINKS.email} style={BUTTON_PRIMARY}>Get in touch <Arrow dir="right" /></a>
+                <a href={LINKS.resume} target="_blank" rel="noopener noreferrer" style={BUTTON_GHOST}>Resume <Arrow dir="down" /></a>
+                <a href={LINKS.github} target="_blank" rel="noopener noreferrer" style={BUTTON_GHOST}>GitHub <Arrow dir="upRight" /></a>
+                <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer" style={BUTTON_GHOST}>LinkedIn <Arrow dir="upRight" /></a>
               </div>
             </Reveal>
           </div>
@@ -85,7 +86,7 @@ export default function Home() {
         <Reveal>
           <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 24, flexWrap: "wrap", marginBottom: 48 }}>
             <h2 style={{ fontFamily: FONTS.sora, fontSize: 34, fontWeight: 800, letterSpacing: "-0.03em", margin: 0 }}>Projects</h2>
-            <span style={{ ...MONO_LABEL, color: "rgba(255,255,255,0.35)" }}>{PROJECTS.length} projects · {GROUPS.length} groups · tap in for more</span>
+            <span style={{ fontFamily: FONTS.sora, fontSize: 14, color: "rgba(255,255,255,0.55)", display: "inline-flex", alignItems: "center", gap: 8 }}>Open any project to see how it works, what happened, and the screenshots <Arrow dir="down" size={14} /></span>
           </div>
         </Reveal>
         {GROUPS.map((g, i) => (

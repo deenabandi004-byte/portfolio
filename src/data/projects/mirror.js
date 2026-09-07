@@ -2,7 +2,7 @@
 export default {
   id: "mirror",
   title: "Mirror",
-  group: "customer",
+  group: "products",
   color: "#22D3EE",
   logo: null, // TODO real mark; a lettermark renders until then
   draft: true,

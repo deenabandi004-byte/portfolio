@@ -8,7 +8,7 @@ import mirror from "./mirror.js";
 import supportAgent from "./support-agent.js";
 
 // Display order. Groups are read from each project.
-export const PROJECTS = [offerloop, crosspost, revler, addstudio, marketingTracker, memoryVault, mirror, supportAgent];
+export const PROJECTS = [offerloop, crosspost, revler, mirror, addstudio, marketingTracker, memoryVault, supportAgent];
 
 export const getProject = (id) => PROJECTS.find((p) => p.id === id);
 

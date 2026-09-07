@@ -2,6 +2,7 @@ import { useState } from "react";
 import MetricCard from "./MetricCard.jsx";
 import ScreenshotCard from "./ScreenshotCard.jsx";
 import Lightbox from "./Lightbox.jsx";
+import Arrow from "./Arrow.jsx";
 import { FONTS } from "../styles/tokens.js";
 
 // Tabbed parts of a project: short copy per tab, "More" for the longer version.
@@ -55,13 +56,13 @@ export default function Tabs({ parts, color, metrics }) {
           )}
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
             {tab.cta && (
-              <a href={tab.cta.href} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", padding: "10px 18px", borderRadius: 10, background: "#fff", color: "#0A0A0B", fontFamily: FONTS.sora, fontSize: 13, fontWeight: 600, textDecoration: "none" }}>
-                {tab.cta.label}
+              <a href={tab.cta.href} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "10px 18px", borderRadius: 10, background: "#fff", color: "#0A0A0B", fontFamily: FONTS.sora, fontSize: 13, fontWeight: 600, textDecoration: "none" }}>
+                {tab.cta.label} <Arrow dir="upRight" size={14} />
               </a>
             )}
             {tab.more && (
               <button onClick={() => setOpen((o) => !o)} aria-expanded={open} style={{ all: "unset", cursor: "pointer", fontFamily: FONTS.mono, fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: color, padding: "10px 0" }}>
-                {open ? "Less ↑" : "More ↓"}
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>{open ? "Less" : "More"} <Arrow dir={open ? "up" : "down"} size={13} /></span>
               </button>
             )}
           </div>

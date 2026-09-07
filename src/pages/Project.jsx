@@ -6,6 +6,7 @@ import { useAccent } from "../context/accent.js";
 import Reveal from "../components/Reveal.jsx";
 import StatusPill from "../components/StatusPill.jsx";
 import Logo from "../components/Logo.jsx";
+import Arrow from "../components/Arrow.jsx";
 import Tabs from "../components/Tabs.jsx";
 import Outcomes from "../components/Outcomes.jsx";
 import Details from "../components/Details.jsx";
@@ -35,16 +36,16 @@ export default function Project() {
   const { prev, next } = neighbours(project.id);
   const HeaderExtra = project.HeaderExtra;
   const buttons = [
-    project.links.live && { href: project.links.live, label: "Visit ↗" },
-    project.links.repo && { href: project.links.repo, label: "Repo ↗" },
-    project.links.store && { href: project.links.store, label: "Store ↗" },
+    project.links.live && { href: project.links.live, label: "Visit the site" },
+    project.links.repo && { href: project.links.repo, label: "Source on GitHub" },
+    project.links.store && { href: project.links.store, label: "Get the app" },
   ].filter(Boolean);
   const hasParts = project.parts && project.parts.length >= 2;
 
   return (
     <article style={{ ...CONTAINER, padding: "140px 32px 100px" }}>
       <Reveal>
-        <Link to="/#projects" style={{ ...MONO_LABEL, color: "rgba(255,255,255,0.4)", textDecoration: "none" }}>← All projects</Link>
+        <Link to="/#projects" style={{ ...MONO_LABEL, color: "rgba(255,255,255,0.5)", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 8 }}><Arrow dir="left" size={14} /> All projects</Link>
       </Reveal>
 
       <header style={{ marginTop: 28, position: "relative" }}>
@@ -71,7 +72,7 @@ export default function Project() {
           <Reveal delay={220}>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 28 }}>
               {buttons.map((b, i) => (
-                <a key={b.label} href={b.href} target="_blank" rel="noopener noreferrer" style={i === 0 ? BUTTON_PRIMARY : BUTTON_GHOST}>{b.label}</a>
+                <a key={b.label} href={b.href} target="_blank" rel="noopener noreferrer" style={i === 0 ? BUTTON_PRIMARY : BUTTON_GHOST}>{b.label} <Arrow dir="upRight" /></a>
               ))}
             </div>
           </Reveal>
@@ -118,9 +119,9 @@ export default function Project() {
 
       <Reveal>
         <nav style={{ marginTop: 80, paddingTop: 28, borderTop: "1px solid rgba(255,255,255,0.08)", display: "flex", justifyContent: "space-between", gap: 16, flexWrap: "wrap" }}>
-          <Link to={`/${prev.id}`} style={{ ...MONO_LABEL, color: "rgba(255,255,255,0.55)", textDecoration: "none" }}>← {prev.title}</Link>
-          <Link to="/#projects" style={{ ...MONO_LABEL, color: "rgba(255,255,255,0.35)", textDecoration: "none" }}>All projects</Link>
-          <Link to={`/${next.id}`} style={{ ...MONO_LABEL, color: "rgba(255,255,255,0.55)", textDecoration: "none" }}>{next.title} →</Link>
+          <Link to={`/${prev.id}`} style={{ ...BUTTON_GHOST, padding: "12px 18px" }}><Arrow dir="left" size={15} /> {prev.title}</Link>
+          <Link to="/#projects" style={{ ...MONO_LABEL, color: "rgba(255,255,255,0.4)", textDecoration: "none", alignSelf: "center" }}>All projects</Link>
+          <Link to={`/${next.id}`} style={{ ...BUTTON_GHOST, padding: "12px 18px" }}>{next.title} <Arrow dir="right" size={15} /></Link>
         </nav>
       </Reveal>
     </article>

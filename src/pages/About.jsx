@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import Reveal from "../components/Reveal.jsx";
 import Headshot from "../components/Headshot.jsx";
+import Arrow from "../components/Arrow.jsx";
 import { useAccent } from "../context/accent.js";
 import { ABOUT, LINKS } from "../data/site.js";
 import { FONTS, CONTAINER, MONO_LABEL, BODY_TEXT, BUTTON_PRIMARY, BUTTON_GHOST } from "../styles/tokens.js";
@@ -18,7 +19,7 @@ export default function About() {
           </Reveal>
           <Reveal delay={120}>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 24 }}>
-              <a href={LINKS.resume} target="_blank" rel="noopener noreferrer" style={BUTTON_PRIMARY}>Resume ↓</a>
+              <a href={LINKS.resume} target="_blank" rel="noopener noreferrer" style={BUTTON_PRIMARY}>Resume <Arrow dir="down" /></a>
               <a href={LINKS.email} style={BUTTON_GHOST}>Email</a>
             </div>
           </Reveal>

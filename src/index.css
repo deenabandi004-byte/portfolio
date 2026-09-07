@@ -35,6 +35,15 @@ button:focus-visible, a:focus-visible { outline: 2px solid rgba(255,255,255,0.5)
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* Project cards: obvious that they open */
+.project-card { cursor: pointer; }
+.project-card > div { transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, background 0.25s ease; }
+.project-card:hover > div { transform: translateY(-4px); border-color: var(--accent) !important; background: rgba(255,255,255,0.05) !important; }
+.project-card .project-card-open { transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s ease, color 0.25s ease; }
+.project-card:hover .project-card-open { background: var(--accent); color: #fff; transform: translateX(2px); }
+.project-card .project-card-open svg { transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+.project-card:hover .project-card-open svg { transform: translateX(3px); }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
