@@ -63,7 +63,6 @@ export default {
       { label: "Users", value: "8,000+" },
       { label: "Raised", value: "$55K" },
       { label: "MRR", value: "$4,500" },
-      { label: "Free to paid", value: "20%" },
     ],
     summary: "8,000+ users and $55,000 raised. First of 255 startups at the New Venture Seed Competition. UC Berkeley LAUNCH Accelerator, Spring 2026. Three-person founding team; I run product, pricing and go-to-market.",
   },
@@ -73,7 +72,7 @@ export default {
     decisions: [
       "50+ customer discovery interviews during LAUNCH set the roadmap; 100+ iterations since",
       "Chrome extension built from scratch on MV3 and published after multiple compliance reviews",
-      "Free / Pro / Elite pricing that converts 20% of free users",
+      "Free / Pro / Elite pricing and packaging",
       "An MCP server so agents can use Offerloop without the UI",
     ],
     stack: ["React", "TypeScript", "Python Flask", "Firebase", "People Data Labs API", "OpenAI", "Stripe", "Chrome Extension (MV3)", "MCP"],
