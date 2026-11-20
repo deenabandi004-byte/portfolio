@@ -1,34 +1,61 @@
+import AwardText from "./AwardText.jsx";
+import { useRef } from "react";
 import { Link } from "react-router-dom";
-import Spotlight from "./Spotlight.jsx";
-import StatusPill from "./StatusPill.jsx";
+import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
 import Logo from "./Logo.jsx";
 import Arrow from "./Arrow.jsx";
+import BrandMark from "./BrandMark.jsx";
 import Platforms from "./Platforms.jsx";
-import { FONTS, CARD } from "../styles/tokens.js";
+import CoverMedia from "./CoverMedia.jsx";
+import { coverItemOf } from "../data/projects/index.js";
+import { FONTS } from "../styles/tokens.js";
 
-export default function ProjectCard({ project, number }) {
+// Screenshot on top, then title, role, one line. Whole card is a link.
+const MotionImg = motion.img;
+
+export default function ProjectCard({ project }) {
+  const cover = coverItemOf(project);
+  const ref = useRef(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"]);
+  const contain = cover?.fit === "contain";
   return (
-    <Link to={`/${project.id}`} className="project-card" style={{ "--accent": project.color, textDecoration: "none", color: "inherit", display: "block", height: "100%" }}>
-      <Spotlight color={project.color} style={{ ...CARD, border: "1px solid rgba(255,255,255,0.1)", padding: 22, height: "100%", boxSizing: "border-box", display: "flex", flexDirection: "column" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 14 }}>
-          <Logo project={project} size={44} radius={11} />
-          <div style={{ minWidth: 0, flex: 1 }}>
-            <div style={{ fontFamily: FONTS.mono, fontSize: 10.5, color: "rgba(255,255,255,0.35)", letterSpacing: "0.1em" }}>{number} · Started {project.started}</div>
-            <div style={{ fontFamily: FONTS.sora, fontSize: 18, fontWeight: 700, letterSpacing: "-0.01em", color: "#fff" }}>{project.title}</div>
-          </div>
-        </div>
-        <p style={{ fontFamily: FONTS.sora, fontSize: 13.5, color: "rgba(255,255,255,0.55)", lineHeight: 1.6, margin: "0 0 14px", minHeight: 44 }}>{project.oneLiner}</p>
-        <div style={{ marginBottom: 18 }}><Platforms keys={project.platforms} /></div>
-        <div style={{ marginTop: "auto", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}>
-          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-            <StatusPill text={project.status} color={project.color} />
-            {project.draft && project.status !== "Draft" && <StatusPill text="Draft" color="#9CA3AF" />}
-          </div>
-          <span className="project-card-open" style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "9px 14px", borderRadius: 10, background: "#fff", color: "#0A0A0B", fontFamily: FONTS.sora, fontSize: 12.5, fontWeight: 700, whiteSpace: "nowrap" }}>
-            Open project <Arrow dir="right" size={15} stroke={3} />
-          </span>
-        </div>
-      </Spotlight>
+    // The card is one big link, so the GitHub link sits after it, not inside it.
+    <div>
+    <Link to={`/${project.id}`} className="project-card" ref={ref}>
+      {cover && (
+      <div className="project-card-cover" style={{ aspectRatio: "16 / 10", borderRadius: 10, overflow: "hidden", border: "1px solid var(--line)", background: contain ? "#fff" : "var(--surface)", padding: contain ? 10 : 0, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 14 }}>
+        {cover?.Component || cover?.video ? (
+          <CoverMedia cover={cover} />
+        ) : cover ? (
+          <MotionImg src={cover.src} alt="" loading="lazy" style={{ width: "100%", height: contain ? "100%" : "112%", objectFit: cover.fit, objectPosition: contain ? "center" : "top", display: "block", y: reduce || contain ? 0 : y }} />
+        ) : null}
+      </div>
+      )}
+      <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12 }}>
+        <h3 className="project-card-title" style={{ fontFamily: FONTS.sans, fontSize: 19, fontWeight: 700, letterSpacing: "-0.01em", margin: 0, color: "var(--ink)" }}>{project.title}</h3>
+        <span style={{ fontFamily: FONTS.sans, fontSize: 13, color: "var(--faint)", whiteSpace: "nowrap" }}>{project.status}</span>
+      </div>
+      <p style={{ fontFamily: FONTS.sans, fontSize: 14, color: "var(--muted)", margin: "4px 0 0" }}>{project.role}</p>
+      {project.award && (
+        <p style={{ fontFamily: FONTS.sans, fontSize: 13, fontWeight: 600, color: "var(--cardinal)", margin: "8px 0 0" }}><AwardText text={project.award} /></p>
+      )}
+      <p style={{ fontFamily: FONTS.sans, fontSize: 15, color: "var(--ink-2)", lineHeight: 1.55, margin: "10px 0 14px" }}>{project.oneLiner}</p>
+      <Platforms keys={project.platforms} />
+      <span style={{ display: "inline-flex", alignItems: "center", gap: 6, marginTop: 14, fontFamily: FONTS.sans, fontSize: 14, fontWeight: 600, color: "var(--cardinal)" }}>Open project <Arrow dir="right" size={14} /></span>
     </Link>
+    {project.links.repo && (
+      <a href={project.links.repo} target="_blank" rel="noopener noreferrer" className="text-link" style={{ display: "inline-flex", alignItems: "center", gap: 7, marginTop: 10, fontFamily: FONTS.sans, fontSize: 14, fontWeight: 600, color: "var(--ink-2)" }}>
+        <BrandMark name="github" size={15} /> GitHub <Arrow dir="upRight" size={13} />
+      </a>
+    )}
+    {/* A private repo would be a "not found" page for a visitor, so it is a label, not a link. */}
+    {!project.links.repo && project.links.repoPrivate && (
+      <span style={{ ...{ display: "inline-flex", alignItems: "center", gap: 7, fontFamily: FONTS.sans, fontSize: 14, fontWeight: 500, color: "var(--muted)" }, marginTop: 10 }}>
+        <BrandMark name="github" size={15} /> GitHub · private repo
+      </span>
+    )}
+    </div>
   );
 }

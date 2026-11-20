@@ -1,18 +1,31 @@
-export const FONTS = { sora: "'Sora', sans-serif", mono: "'JetBrains Mono', monospace" };
+// One family, Archivo, in two roles. Colours come from the headshot: navy from
+// the suit, cardinal from the tie (and from USC), white for the page.
+export const FONTS = { sans: "'Archivo', system-ui, sans-serif", small: "'Archivo', system-ui, sans-serif" };
 export const EASE = [0.16, 1, 0.3, 1];
-export const BG = "#0A0A0B";
-export const MONO_LABEL = { fontFamily: FONTS.mono, fontSize: 11, color: "rgba(255,255,255,0.3)", textTransform: "uppercase", letterSpacing: "0.1em" };
-export const BODY_TEXT = { fontFamily: FONTS.sora, fontSize: 15, color: "rgba(255,255,255,0.65)", lineHeight: 1.75, margin: 0 };
-export const CONTAINER = { maxWidth: 960, margin: "0 auto", padding: "0 32px" };
-export const CARD = { background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: 14 };
+
+export const NAVY = "#0F1C2E";
+export const NAVY_DEEP = "#0A1422";
+export const CARDINAL = "#A6192E";
+export const CARDINAL_DARK = "#8A1426";
+export const PAPER = "#FFFFFF";
+export const BG = PAPER;
+
+export const SMALL_HEADING = { fontFamily: FONTS.sans, fontSize: 13, fontWeight: 600, color: "var(--ink)", letterSpacing: "0" };
+// Kept under the old name so components that used the mono label keep working; it is a plain small heading now.
+export const MONO_LABEL = SMALL_HEADING;
+export const BODY_TEXT = { fontFamily: FONTS.sans, fontSize: 16, color: "var(--ink-2)", lineHeight: 1.65, margin: 0 };
+export const CONTAINER = { maxWidth: 1080, margin: "0 auto", padding: "0 32px" };
+export const CARD = { background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 12 };
 
 export const BUTTON_PRIMARY = {
-  display: "inline-flex", alignItems: "center", gap: 8, padding: "14px 26px", borderRadius: 10,
-  background: "#fff", color: BG, fontFamily: FONTS.sora, fontSize: 13, fontWeight: 600,
-  textDecoration: "none", letterSpacing: "-0.01em", boxShadow: "0 0 24px rgba(255,255,255,0.08)",
+  display: "inline-flex", alignItems: "center", gap: 8, padding: "13px 22px", borderRadius: 8,
+  background: CARDINAL, color: "#fff", fontFamily: FONTS.sans, fontSize: 14, fontWeight: 600,
+  textDecoration: "none", letterSpacing: "0",
 };
 export const BUTTON_GHOST = {
-  display: "inline-flex", alignItems: "center", gap: 8, padding: "14px 22px", borderRadius: 10,
-  background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.7)",
-  fontFamily: FONTS.sora, fontSize: 13, fontWeight: 500, textDecoration: "none", letterSpacing: "-0.01em",
+  display: "inline-flex", alignItems: "center", gap: 8, padding: "12px 20px", borderRadius: 8,
+  background: "transparent", border: "1px solid var(--line-strong)", color: "var(--ink)",
+  fontFamily: FONTS.sans, fontSize: 14, fontWeight: 500, textDecoration: "none", letterSpacing: "0",
 };
+// Ghost button for use on the navy hero and footer.
+export const BUTTON_GHOST_ON_NAVY = { ...BUTTON_GHOST, border: "1px solid var(--faint)", color: "#fff" };

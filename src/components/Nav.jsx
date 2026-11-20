@@ -1,49 +1,28 @@
-import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import IconLink from "./IconLink.jsx";
+import ScrollProgress from "./ScrollProgress.jsx";
 import { LINKS } from "../data/site.js";
 import { FONTS } from "../styles/tokens.js";
 
-const linkStyle = (active) => ({
-  fontFamily: FONTS.sora, fontSize: 16, fontWeight: 500, textDecoration: "none",
-  color: active ? "#fff" : "rgba(255,255,255,0.55)", transition: "color 0.2s ease", letterSpacing: "-0.01em",
-});
+const link = { fontFamily: FONTS.sans, fontSize: 15, fontWeight: 500, textDecoration: "none" };
 
+// Navy bar, always visible, in the Adrian Hiotis manner.
 export default function Nav() {
-  const [scrolled, setScrolled] = useState(false);
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
-    <nav
-      className="site-nav"
-      style={{
-        position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, padding: "20px 40px",
-        display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16,
-        background: scrolled ? "rgba(10,10,11,0.75)" : "transparent",
-        backdropFilter: scrolled ? "blur(20px) saturate(180%)" : "none",
-        WebkitBackdropFilter: scrolled ? "blur(20px) saturate(180%)" : "none",
-        borderBottom: scrolled ? "1px solid rgba(255,255,255,0.06)" : "none",
-        transition: "all 0.3s ease",
-      }}
-    >
-      <Link to="/" style={{ fontFamily: FONTS.sora, fontSize: 20, fontWeight: 800, letterSpacing: "-0.03em", color: "#fff", textDecoration: "none" }}>NW</Link>
-
-      <div className="nav-center" style={{ display: "flex", gap: 30, alignItems: "center" }}>
-        <Link to="/#projects" style={linkStyle(false)}>Projects</Link>
-        <NavLink to="/about" style={({ isActive }) => linkStyle(isActive)}>About</NavLink>
-        <a href={LINKS.resume} target="_blank" rel="noopener noreferrer" style={linkStyle(false)}>Resume</a>
+    <nav className="site-nav" style={{ position: "sticky", top: 0, zIndex: 100, height: 64, padding: "0 40px", background: "var(--navy)", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16 }}>
+      <Link to="/" style={{ fontFamily: FONTS.sans, fontSize: 18, fontWeight: 800, letterSpacing: "-0.02em", color: "#fff", textDecoration: "none" }}>Nicholas Wittig</Link>
+      <div className="nav-center" style={{ display: "flex", gap: 28, alignItems: "center" }}>
+        <NavLink to="/" end className={({ isActive }) => `nav-link${isActive ? " active" : ""}`} style={link}>Home</NavLink>
+        <NavLink to="/projects" className={({ isActive }) => `nav-link${isActive ? " active" : ""}`} style={link}>Projects</NavLink>
+        <NavLink to="/about" className={({ isActive }) => `nav-link${isActive ? " active" : ""}`} style={link}>About</NavLink>
+        <NavLink to={LINKS.resume} className={({ isActive }) => `nav-link${isActive ? " active" : ""}`} style={link}>Resume</NavLink>
       </div>
-
-      <div className="nav-links" style={{ display: "flex", gap: 24, alignItems: "center" }}>
-        <IconLink href={LINKS.github} icon="github" label="GitHub" size="m" />
-        <IconLink href={LINKS.linkedin} icon="linkedin" label="LinkedIn" size="m" />
-        <IconLink href={LINKS.email} icon="mail" label={LINKS.emailText} external={false} size="m" />
+      <div className="nav-links" style={{ display: "flex", gap: 20, alignItems: "center" }}>
+        <IconLink href={LINKS.github} icon="github" label="GitHub" size="m" onNavy />
+        <IconLink href={LINKS.linkedin} icon="linkedin" label="LinkedIn" size="m" onNavy />
+        <IconLink href={LINKS.email} icon="mail" label={LINKS.emailText} external={false} size="m" onNavy />
       </div>
+      <ScrollProgress />
     </nav>
   );
 }

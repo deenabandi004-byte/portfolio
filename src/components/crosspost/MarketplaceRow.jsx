@@ -28,14 +28,14 @@ const CROSSPOST_MARKETPLACES = [
 export default function MarketplaceRow() {
   return (
     <div>
-      <div style={{ ...MONO_LABEL, marginBottom: 12 }}>Posts to</div>
+      <h3 style={{ ...MONO_LABEL, margin: "0 0 12px" }}>Posts to</h3>
       <div className="marketplace-row" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
         {CROSSPOST_MARKETPLACES.map((m) => (
-          <div key={m.name} style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "6px 12px 6px 6px", borderRadius: 100, background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.07)" }}>
+          <div key={m.name} style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "6px 12px 6px 6px", borderRadius: 6, background: "var(--surface)", border: "1px solid var(--line)" }}>
             <span style={{ width: 24, height: 24, borderRadius: "50%", background: "#fff", display: "inline-flex", alignItems: "center", justifyContent: "center", overflow: "hidden", flexShrink: 0 }}>
               <img src={m.src} alt="" style={{ width: 24, height: 24, objectFit: "cover" }} />
             </span>
-            <span style={{ fontFamily: FONTS.sora, fontSize: 12, color: "rgba(255,255,255,0.7)", whiteSpace: "nowrap" }}>{m.name}</span>
+            <span style={{ fontFamily: FONTS.sans, fontSize: 12, color: "var(--ink-2)", whiteSpace: "nowrap" }}>{m.name}</span>
           </div>
         ))}
       </div>

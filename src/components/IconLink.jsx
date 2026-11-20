@@ -20,7 +20,7 @@ const ICONS = {
   ),
 };
 
-export default function IconLink({ href, icon, label, external = true, style = {}, size = "s" }) {
+export default function IconLink({ href, icon, label, external = true, style = {}, size = "s", onNavy = false }) {
   const [hover, setHover] = useState(false);
   const big = size === "m";
   return (
@@ -32,7 +32,7 @@ export default function IconLink({ href, icon, label, external = true, style = {
       title={label}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
-      style={{ display: "inline-flex", alignItems: "center", gap: big ? 9 : 7, color: hover ? "#fff" : big ? "rgba(255,255,255,0.7)" : "rgba(255,255,255,0.5)", textDecoration: "none", fontFamily: big ? FONTS.sora : FONTS.mono, fontSize: big ? 15 : 11, fontWeight: big ? 500 : 400, letterSpacing: big ? "-0.01em" : "0.04em", transition: "color 0.2s ease", ...style }}
+      style={{ display: "inline-flex", alignItems: "center", gap: big ? 9 : 7, color: onNavy ? (hover ? "#fff" : "rgba(255,255,255,0.75)") : (hover ? "var(--ink)" : "var(--muted)"), textDecoration: "none", fontFamily: FONTS.sans, fontSize: big ? 15 : 13, fontWeight: 500, letterSpacing: "0", transition: "color 0.2s ease", ...style }}
     >
       <span style={{ display: "inline-flex", transform: big ? "scale(1.25)" : "none", transformOrigin: "center" }}>{ICONS[icon]}</span>
       <span className="iconlink-label">{label}</span>

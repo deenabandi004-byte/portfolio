@@ -3,21 +3,29 @@ export const LINKS = {
   linkedin: "https://www.linkedin.com/in/nicholas-wittig/",
   email: "mailto:nwittig@usc.edu",
   emailText: "nwittig@usc.edu",
-  resume: "/resume.pdf",
+  resume: "/resume",                            // the page
+  resumePdf: "/NicholasWittig_Resume.pdf",      // the file
 };
 
 export const HERO = {
-  eyebrow: "Nicholas Wittig · USC Marshall '27 · Los Angeles",
-  headline: ["I build products,", "then get them into people's hands."],
-  bio: "Co-founder and CEO of Offerloop, an AI job-search assistant for college students with 8,000+ users and $55K raised. Now building Crosspost, which lists an item on eleven marketplaces at once. Along the way I keep building the tools that market and run those businesses. B.B.A. and M.S. in Applied Data Science at USC Marshall.",
+  headline: "Nick Wittig",
+  intro: "USC",
 };
 
-export const NUMBERS = [
-  { label: "Users on Offerloop", value: 8000, suffix: "+" },
-  { label: "Raised for Offerloop", value: 55, prefix: "$", suffix: "K" },
-  { label: "Marketplaces Crosspost posts to", value: 11 },
-  { label: "Projects on this page", value: 8 },
-];
+// The two columns under the hero, in the Scott Hanford style: a short About on
+// the left, a Now list on the right.
+export const NOW = {
+  about: [
+    "I'm a senior at USC who loves building things and solving problems, and most of what I build leans heavily on AI. The part I enjoy most is turning a solved problem into something people pay for.",
+    "Right now that's Offerloop, which builds college students a professional network out of the clubs and chapters they're already in, where I'm co-founder and CEO: 4,100+ users, $7,000 in monthly revenue and $65,000 raised. I'm also building Crosspost, which lists an item on eleven marketplaces from one photo.",
+  ],
+  now: [
+    { what: "Co-founder and CEO", where: "Offerloop", href: "https://offerloop.ai" },
+    { what: "Building", where: "Crosspost" },
+    { what: "Senior at USC Marshall", where: "B.S. Business Administration, minors in AI and Product Management", join: "," },
+    { what: "UC Berkeley LAUNCH Accelerator", where: "spring 2026", join: "," },
+  ],
+};
 
 export const GROUPS = [
   { id: "products", title: "Products", blurb: "Built for other people to use." },
@@ -27,17 +35,9 @@ export const GROUPS = [
 
 export const ABOUT = {
   paragraphs: [
-    "I'm a junior at USC Marshall doing a B.B.A. and an M.S. in Applied Data Science, and I've spent the last year running Offerloop with two co-founders: an AI job-search assistant for college students that grew past 8,000 users, raised $55,000, won first of 255 startups at the New Venture Seed Competition, and got into the UC Berkeley LAUNCH Accelerator.",
-    "The pattern I keep repeating is building the thing, then building the tools around it. Offerloop needed marketing, so I built a sixteen-agent system to write and post, then a dashboard to watch what it did, then an ad studio to make the videos. Support needed context, so I started structuring recordings and complaints into something Claude can read. Crosspost came from the same instinct pointed at resellers.",
+    "I'm a senior at USC and I love entrepreneurship. Pretty much everything I've built started as a problem I had myself. I lean on AI for nearly all of it. The best part is when something I made for my own use turns out to be worth paying for.",
+    "Offerloop is the big one. Recruiting in college meant juggling LinkedIn, a spreadsheet and Gmail, so two co-founders and I built one tool that does all of it. A year in, it has 4,100+ users and $65,000 raised, and it won first of 255 startups at the New Venture Seed Competition. When it needed marketing and I didn't have the hours, I built agents to do it and an ad studio to make the videos.",
+    "My side projects started the same way. Moving out of my apartment at the end of the school year, I was trying to sell old furniture and typing the same listing into one site after another, so I built Crosspost, which posts to eleven of them from one photo and then negotiates with buyers for you. Then this summer I lost money betting on the World Cup. I had worked at a sports arbitrage company, so I built Edge Finder to find the mispriced bets for me.",
     "Before this: a renovation business that did $132,000 across twenty projects, a tutoring non-profit that put 43 tutors in front of 500 students, and a summer validating 1.5 billion records at People Data Labs.",
-  ],
-  timeline: [
-    { when: "2021", what: "Co-founded Education Bear, a tutoring non-profit in Portland" },
-    { when: "2023", what: "Founded Wittig Restoration, 20+ renovation projects" },
-    { when: "2024", what: "Started at USC Marshall" },
-    { when: "2025", what: "Data Analyst Intern at People Data Labs" },
-    { when: "Aug 2025", what: "Co-founded Offerloop" },
-    { when: "2026", what: "Started Crosspost. UC Berkeley LAUNCH Accelerator" },
-    { when: "May 2027", what: "B.B.A. and M.S. in Applied Data Science, expected" },
   ],
 };

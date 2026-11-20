@@ -13,13 +13,13 @@ const ICON = {
 };
 const LABEL = { web: "Web app", site: "Website", ios: "iOS app", extension: "Chrome extension", mcp: "MCP server", api: "Backend API", internal: "Internal tool", shortcut: "Shortcut" };
 
-export default function Platforms({ keys = [], size = "s", color = "rgba(255,255,255,0.7)" }) {
+export default function Platforms({ keys = [], size = "s", color = "var(--ink-2)" }) {
   if (!keys.length) return null;
   const small = size === "s";
   return (
     <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
       {keys.map((k) => (
-        <span key={k} style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: small ? "4px 9px" : "6px 12px", borderRadius: 8, background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.09)", fontFamily: FONTS.sora, fontSize: small ? 11.5 : 12.5, fontWeight: 500, color }}>
+        <span key={k} style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: small ? "4px 9px" : "6px 12px", borderRadius: 8, background: "var(--line)", border: "1px solid var(--line)", fontFamily: FONTS.sans, fontSize: small ? 11.5 : 12.5, fontWeight: 500, color }}>
           <svg width={small ? 13 : 15} height={small ? 13 : 15} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICON[k]}</svg>
           {LABEL[k] || k}
         </span>

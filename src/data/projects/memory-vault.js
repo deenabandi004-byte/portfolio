@@ -12,9 +12,10 @@ export default {
   platforms: ["internal"],
   role: "Builder",
   period: "2026",
-  links: { live: "", repo: "", store: "" },
+  links: { live: "", repo: "", appStore: "", chromeStore: "" },
   parts: [],
   outcomes: { metrics: [], summary: "" },
   details: null,
-  gallery: [],
+  gallery: [
+  ],
 };

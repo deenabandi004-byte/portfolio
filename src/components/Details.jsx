@@ -9,14 +9,14 @@ const MotionDiv = motion.div;
 function Block({ label, children }) {
   return (
     <div>
-      <div style={{ ...MONO_LABEL, marginBottom: 10 }}>{label}</div>
+      <h3 style={{ ...MONO_LABEL, margin: "0 0 10px" }}>{label}</h3>
       {children}
     </div>
   );
 }
 
 // Collapsed by default: problem, how it works, decisions, stack.
-export default function Details({ details, color }) {
+export default function Details({ details }) {
   const [open, setOpen] = useState(false);
   const reduce = useReducedMotion();
   if (!details) return null;
@@ -25,9 +25,9 @@ export default function Details({ details, color }) {
       <button
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        style={{ all: "unset", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 10, padding: "12px 18px", borderRadius: 10, border: `1px solid ${color}55`, background: open ? `${color}18` : "transparent", fontFamily: FONTS.sora, fontSize: 13, fontWeight: 600, color: "#fff", transition: "background 0.2s ease" }}
+        style={{ all: "unset", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 10, padding: "12px 18px", borderRadius: 10, border: "1px solid var(--line-strong)", background: open ? "var(--surface)" : "transparent", fontFamily: FONTS.sans, fontSize: 14, fontWeight: 600, color: "var(--ink)", transition: "background 0.2s ease" }}
       >
-        {open ? "Less" : "More about how it works"} <Arrow dir={open ? "up" : "down"} size={15} style={{ color }} />
+        {open ? "Less" : "More about how it works"} <Arrow dir={open ? "up" : "down"} size={15} />
       </button>
       <AnimatePresence initial={false}>
         {open && (
@@ -47,9 +47,9 @@ export default function Details({ details, color }) {
                   <Block label="Key decisions">
                     <div style={{ display: "flex", flexDirection: "column" }}>
                       {details.decisions.map((d, i) => (
-                        <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: 16, padding: "12px 0", borderBottom: i < details.decisions.length - 1 ? "1px solid rgba(255,255,255,0.05)" : "none" }}>
-                          <span style={{ fontFamily: FONTS.mono, fontSize: 12, color, opacity: 0.7, minWidth: 22, paddingTop: 2 }}>{String(i + 1).padStart(2, "0")}</span>
-                          <p style={{ ...BODY_TEXT, fontSize: 14, color: "rgba(255,255,255,0.55)", lineHeight: 1.65 }}>{d}</p>
+                        <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: 16, padding: "12px 0", borderBottom: i < details.decisions.length - 1 ? "1px solid var(--line)" : "none" }}>
+                          <span style={{ fontFamily: FONTS.sans, fontSize: 14, fontWeight: 600, color: "var(--faint)", minWidth: 22, paddingTop: 2, fontVariantNumeric: "tabular-nums" }}>{i + 1}</span>
+                          <p style={{ ...BODY_TEXT, fontSize: 14, color: "var(--muted)", lineHeight: 1.65 }}>{d}</p>
                         </div>
                       ))}
                     </div>

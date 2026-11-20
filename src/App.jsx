@@ -1,28 +1,22 @@
 import { useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { AccentProvider } from "./context/AccentContext.jsx";
-import Background from "./components/Background.jsx";
 import Nav from "./components/Nav.jsx";
+import Backdrop from "./components/Backdrop.jsx";
 import Footer from "./components/Footer.jsx";
 import Home from "./pages/Home.jsx";
 import About from "./pages/About.jsx";
+import Projects from "./pages/Projects.jsx";
 import Project from "./pages/Project.jsx";
+import Resume from "./pages/Resume.jsx";
 import NotFound from "./pages/NotFound.jsx";
-import { BG, FONTS, EASE } from "./styles/tokens.js";
-
-const MotionMain = motion.main;
+import { FONTS } from "./styles/tokens.js";
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
     if (hash) {
       const el = document.getElementById(hash.slice(1));
-      if (el) {
-        // let the route transition mount first
-        const t = setTimeout(() => el.scrollIntoView({ behavior: "smooth" }), 60);
-        return () => clearTimeout(t);
-      }
+      if (el) { el.scrollIntoView({ behavior: "smooth" }); return; }
     }
     window.scrollTo(0, 0);
   }, [pathname, hash]);
@@ -30,41 +24,30 @@ function ScrollToTop() {
 }
 
 export default function App() {
-  const location = useLocation();
-  const reduce = useReducedMotion();
-
   useEffect(() => {
     const link = document.createElement("link");
-    link.href = "https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap";
+    link.href = "https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap";
     link.rel = "stylesheet";
     document.head.appendChild(link);
   }, []);
 
   return (
-    <AccentProvider>
-      <div style={{ minHeight: "100vh", background: BG, color: "#fff", fontFamily: FONTS.sora }}>
-        <Background />
-        <Nav />
-        <ScrollToTop />
-        <AnimatePresence mode="wait" initial={false}>
-          <MotionMain
-            key={location.pathname}
-            initial={reduce ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduce ? undefined : { opacity: 0, y: -8 }}
-            transition={{ duration: 0.35, ease: EASE }}
-            style={{ position: "relative", zIndex: 10 }}
-          >
-            <Routes location={location}>
-              <Route path="/" element={<Home />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/:projectId" element={<Project />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </MotionMain>
-        </AnimatePresence>
-        <Footer />
-      </div>
-    </AccentProvider>
+    <div style={{ minHeight: "100vh", color: "var(--ink)", fontFamily: FONTS.sans, display: "flex", flexDirection: "column", position: "relative" }}>
+      <Backdrop />
+      <Nav />
+      <ScrollToTop />
+      <main style={{ flex: 1, position: "relative", zIndex: 1, overflowX: "clip" }}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/about" element={<About />} />
+          {/* must sit above /:projectId, which would otherwise swallow "resume" */}
+          <Route path="/resume" element={<Resume />} />
+          <Route path="/:projectId" element={<Project />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+      <Footer />
+    </div>
   );
 }

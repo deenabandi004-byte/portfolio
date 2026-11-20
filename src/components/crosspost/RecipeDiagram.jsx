@@ -13,21 +13,21 @@ export default function RecipeDiagram({ color }) {
       <div className="recipe-diagram" style={{ display: "grid", gridTemplateColumns: "1fr auto 1fr auto 1fr", gap: 8, alignItems: "stretch" }}>
         {NODES.map((n, i) => (
           <Fragment key={n.title}>
-            <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)", borderTop: `2px solid ${color}${i === 0 ? "" : "60"}`, borderRadius: 14, padding: "18px 18px 16px" }}>
-              <div style={{ fontFamily: FONTS.mono, fontSize: 11, color: color, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 10 }}>
+            <div style={{ background: "var(--surface)", border: "1px solid var(--line)", borderTop: `2px solid ${color}${i === 0 ? "" : "60"}`, borderRadius: 14, padding: "18px 18px 16px" }}>
+              <div style={{ fontFamily: FONTS.small, fontSize: 11, color: color, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 10 }}>
                 {String(i + 1).padStart(2, "0")} · {n.title}
               </div>
               {n.lines.map((l, j) => (
-                <div key={j} style={{ fontFamily: FONTS.sora, fontSize: 13, color: j === 0 ? "rgba(255,255,255,0.8)" : "rgba(255,255,255,0.45)", lineHeight: 1.5, marginTop: j === 0 ? 0 : 4 }}>{l}</div>
+                <div key={j} style={{ fontFamily: FONTS.sans, fontSize: 13, color: j === 0 ? "var(--ink-2)" : "var(--muted)", lineHeight: 1.5, marginTop: j === 0 ? 0 : 4 }}>{l}</div>
               ))}
             </div>
             {i < NODES.length - 1 && (
-              <div className="recipe-arrow" style={{ display: "flex", alignItems: "center", justifyContent: "center", color: `${color}90`, fontFamily: FONTS.mono, fontSize: 18, padding: "0 4px" }}>→</div>
+              <div className="recipe-arrow" style={{ display: "flex", alignItems: "center", justifyContent: "center", color: `${color}90`, fontFamily: FONTS.small, fontSize: 18, padding: "0 4px" }}>→</div>
             )}
           </Fragment>
         ))}
       </div>
-      <div style={{ fontFamily: FONTS.mono, fontSize: 11, color: "rgba(255,255,255,0.35)", marginTop: 12, lineHeight: 1.5 }}>
+      <div style={{ fontFamily: FONTS.small, fontSize: 11, color: "var(--faint)", marginTop: 12, lineHeight: 1.5 }}>
         The exception is eBay, which has a real API and posts server-side with no browser at all.
       </div>
     </div>

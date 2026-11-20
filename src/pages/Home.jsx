@@ -1,97 +1,82 @@
-import { useRef } from "react";
-import Reveal from "../components/Reveal.jsx";
+import { Link } from "react-router-dom";
 import Headshot from "../components/Headshot.jsx";
-import CountUp from "../components/CountUp.jsx";
-import MetricCard from "../components/MetricCard.jsx";
+import Reveal from "../components/Reveal.jsx";
 import GroupHeader from "../components/GroupHeader.jsx";
 import ProjectCard from "../components/ProjectCard.jsx";
 import Arrow from "../components/Arrow.jsx";
-import { useAccentOnView } from "../context/accent.js";
-import { HERO, NUMBERS, GROUPS, LINKS } from "../data/site.js";
-import { PROJECTS, numberOf } from "../data/projects/index.js";
-import { FONTS, CONTAINER, MONO_LABEL, BUTTON_PRIMARY, BUTTON_GHOST } from "../styles/tokens.js";
-
-function GroupSection({ group, index }) {
-  const ref = useRef(null);
-  const items = PROJECTS.filter((p) => p.group === group.id);
-  useAccentOnView(ref, items[0]?.color);
-  return (
-    <div ref={ref} style={{ marginBottom: 72 }}>
-      <GroupHeader index={index} count={GROUPS.length} title={group.title} blurb={group.blurb} />
-      <div className="project-cards" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 16 }}>
-        {items.map((p, i) => (
-          <Reveal key={p.id} delay={i * 60} style={{ height: "100%" }}>
-            <ProjectCard project={p} number={numberOf(p.id)} />
-          </Reveal>
-        ))}
-      </div>
-    </div>
-  );
-}
+import Platforms from "../components/Platforms.jsx";
+import { HERO, NOW, GROUPS, LINKS } from "../data/site.js";
+import { PROJECTS } from "../data/projects/index.js";
+import { FONTS, CONTAINER, BUTTON_PRIMARY, BUTTON_GHOST_ON_NAVY } from "../styles/tokens.js";
 
 export default function Home() {
-  const heroRef = useRef(null);
-  useAccentOnView(heroRef, "#4F8EF7");
-
   return (
     <>
-      <section ref={heroRef} className="hero-section" style={{ minHeight: "100vh", display: "flex", flexDirection: "column", justifyContent: "center", padding: "clamp(24px, 4vw, 40px)", position: "relative" }}>
-        <div className="hero-grid" style={{ maxWidth: 1200, margin: "0 auto", width: "100%", display: "grid", gridTemplateColumns: "1fr minmax(0, 600px)", gap: "clamp(24px, 4vw, 64px)", alignItems: "center" }}>
-          <div style={{ minWidth: 0 }}>
-            <Reveal delay={0}>
-              <div style={{ ...MONO_LABEL, fontSize: 12, letterSpacing: "0.15em", color: "rgba(255,255,255,0.35)", marginBottom: 28 }}>{HERO.eyebrow}</div>
-            </Reveal>
-            <Reveal delay={80}>
-              <h1 style={{ fontFamily: FONTS.sora, fontSize: "clamp(40px, 4.8vw, 64px)", fontWeight: 800, letterSpacing: "-0.04em", lineHeight: 1.02, margin: 0 }}>
-                <span className="hero-line1">{HERO.headline[0]}</span>
-                <br />
-                <span style={{ color: "rgba(255,255,255,0.3)" }}>{HERO.headline[1]}</span>
-              </h1>
-            </Reveal>
-            <Reveal delay={160}>
-              <p style={{ fontSize: 17, color: "rgba(255,255,255,0.45)", lineHeight: 1.75, maxWidth: 560, margin: "32px 0 40px", fontWeight: 300 }}>{HERO.bio}</p>
-            </Reveal>
-            <Reveal delay={240}>
-              <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
-                <a href={LINKS.email} style={BUTTON_PRIMARY}>Get in touch <Arrow dir="right" /></a>
-                <a href={LINKS.resume} target="_blank" rel="noopener noreferrer" style={BUTTON_GHOST}>Resume <Arrow dir="down" /></a>
-                <a href={LINKS.github} target="_blank" rel="noopener noreferrer" style={BUTTON_GHOST}>GitHub <Arrow dir="upRight" /></a>
-                <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer" style={BUTTON_GHOST}>LinkedIn <Arrow dir="upRight" /></a>
-              </div>
-            </Reveal>
+      <section className="hero hero-grid" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.12fr) minmax(0, 0.88fr)", color: "#fff", position: "relative", overflow: "hidden" }}>
+        <div className="hero-glow" aria-hidden="true" />
+        <div className="hero-copy" style={{ padding: "clamp(56px, 8vw, 112px) clamp(24px, 6vw, 88px)", display: "flex", flexDirection: "column", justifyContent: "center", minWidth: 0 }}>
+          <h1 className="hero-headline hero-in" style={{ fontFamily: FONTS.sans, fontSize: "clamp(44px, 5.6vw, 76px)", fontWeight: 900, letterSpacing: "-0.03em", lineHeight: 0.98, margin: 0, textWrap: "balance" }}>
+            {HERO.headline}
+          </h1>
+          <p className="hero-in-2" style={{ fontFamily: FONTS.sans, fontSize: 19, lineHeight: 1.5, color: "rgba(255,255,255,0.78)", maxWidth: 480, margin: "28px 0 36px" }}>{HERO.intro}</p>
+          <div className="hero-in-3" style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+            <a href={LINKS.email} className="btn-primary" style={BUTTON_PRIMARY}>Email me</a>
+            <Link to={LINKS.resume} className="btn-ghost-navy" style={BUTTON_GHOST_ON_NAVY}>Resume</Link>
           </div>
+        </div>
+        <div className="hero-photo hero-photo-in" style={{ minHeight: 600, position: "relative" }}>
+          <Headshot className="hero-photo-img" style={{ position: "absolute", inset: 0 }} position="50% 12%" />
+          <div className="hero-photo-fade" aria-hidden="true" />
+        </div>
+      </section>
+
+      <section style={{ ...CONTAINER, padding: "72px 32px 24px" }}>
+        <div className="two-col" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.2fr) minmax(0, 1fr)", gap: 64, alignItems: "start" }}>
+          <Reveal>
+            <h2 style={{ fontFamily: FONTS.sans, fontSize: 13, fontWeight: 600, color: "var(--muted)", margin: "0 0 16px" }}>About</h2>
+            {NOW.about.map((p, i) => (
+              <p key={i} style={{ fontFamily: FONTS.sans, fontSize: 17, lineHeight: 1.6, color: "var(--ink-2)", margin: "0 0 16px", maxWidth: "60ch" }}>{p}</p>
+            ))}
+            <Link to="/about" className="text-link" style={{ fontFamily: FONTS.sans, fontSize: 15, fontWeight: 500 }}>More about me</Link>
+          </Reveal>
           <Reveal delay={120}>
-            <Headshot size={600} />
+            <h2 style={{ fontFamily: FONTS.sans, fontSize: 13, fontWeight: 600, color: "var(--muted)", margin: "0 0 8px" }}>Now</h2>
+            <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
+              {NOW.now.map((n, i) => (
+                <li key={i} style={{ padding: "14px 0", borderTop: "1px solid var(--line)", fontFamily: FONTS.sans, fontSize: 16, lineHeight: 1.45 }}>
+                  <span style={{ color: "var(--ink)", fontWeight: 600 }}>{n.what}</span>
+                  {n.where && (
+                    <span style={{ color: "var(--muted)" }}>
+                      {n.join === "," ? ", " : " at "}
+                      {n.href ? <a href={n.href} target="_blank" rel="noopener noreferrer" className="text-link">{n.where}</a> : n.where}
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
           </Reveal>
         </div>
-        <div className="scroll-hint" style={{ position: "absolute", bottom: 28, left: "50%", transform: "translateX(-50%)", display: "flex", flexDirection: "column", alignItems: "center", gap: 10, pointerEvents: "none" }}>
-          <div style={{ ...MONO_LABEL, fontSize: 10, letterSpacing: "0.15em", color: "rgba(255,255,255,0.2)" }}>Scroll</div>
-          <div style={{ width: 1, height: 40, background: "linear-gradient(to bottom, rgba(255,255,255,0.2), transparent)" }} />
-        </div>
       </section>
 
-      <section style={{ ...CONTAINER, padding: "0 32px 96px" }}>
+      <section id="projects" style={{ ...CONTAINER, padding: "64px 32px 80px" }}>
         <Reveal>
-          <div className="numbers-strip" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 14 }}>
-            {NUMBERS.map((n, i) => (
-              <MetricCard key={i} label={n.label} color="#fff" size="m">
-                <CountUp value={n.value} prefix={n.prefix} suffix={n.suffix} decimals={n.decimals} />
-              </MetricCard>
-            ))}
+          <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 24, flexWrap: "wrap", marginBottom: 40 }}>
+            <h2 style={{ fontFamily: FONTS.sans, fontSize: "clamp(32px, 4vw, 44px)", fontWeight: 800, letterSpacing: "-0.03em", margin: 0 }}>Projects</h2>
+            <Link to="/projects" style={{ fontFamily: FONTS.sans, fontSize: 15, fontWeight: 600, color: "var(--cardinal)", display: "inline-flex", alignItems: "center", gap: 6, textDecoration: "none" }}>Every project in detail <Arrow dir="right" size={14} /></Link>
           </div>
         </Reveal>
-      </section>
-
-      <section id="projects" style={{ ...CONTAINER, paddingTop: 24, paddingBottom: 40 }}>
-        <Reveal>
-          <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 24, flexWrap: "wrap", marginBottom: 48 }}>
-            <h2 style={{ fontFamily: FONTS.sora, fontSize: 34, fontWeight: 800, letterSpacing: "-0.03em", margin: 0 }}>Projects</h2>
-            <span style={{ fontFamily: FONTS.sora, fontSize: 14, color: "rgba(255,255,255,0.55)", display: "inline-flex", alignItems: "center", gap: 8 }}>Open any project to see how it works, what happened, and the screenshots <Arrow dir="down" size={14} /></span>
-          </div>
-        </Reveal>
-        {GROUPS.map((g, i) => (
-          <GroupSection key={g.id} group={g} index={i} />
-        ))}
+        {GROUPS.map((g) => {
+          const items = PROJECTS.filter((p) => p.group === g.id);
+          return (
+            <div key={g.id} className="group-section" style={{ marginBottom: 56, position: "relative" }}>
+              <span className="group-watermark" aria-hidden="true">{g.title}</span>
+              <Reveal><GroupHeader title={g.title} blurb={g.blurb} /></Reveal>
+              <div className="project-cards" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "40px 32px" }}>
+                {items.map((p, i) => <Reveal key={p.id} delay={i * 90}><ProjectCard project={p} /></Reveal>)}
+              </div>
+            </div>
+          );
+        })}
       </section>
     </>
   );
