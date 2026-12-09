@@ -18,6 +18,12 @@ import MarketplaceRow from "../../components/crosspost/MarketplaceRow.jsx";
 export default {
   id: "crosspost",
   title: "Crosspost",
+  // The carousel: a short line under the name, and the colour its page opens on.
+  line: "One photo, listed on eleven marketplaces",
+  page: "#1c0507",
+  // Its page: the headline under the hero, and the handwritten note in it.
+  headline: "One photo to sell.",
+  aside: "eleven marketplaces at once",
   group: "products",
   color: "#EE0313",
   logo,

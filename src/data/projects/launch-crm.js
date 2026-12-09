@@ -7,6 +7,13 @@ import scrollPoster from "../../assets/projects/launch-crm/scroll-poster.jpg";
 export default {
   id: "launch-crm",
   title: "UC LAUNCH CRM",
+  // The carousel: a short line under the name, and the colour its page opens on.
+  line: "An outbound CRM for trades businesses",
+  navName: "Launch CRM",
+  page: "#110a22",
+  // Its page: the headline under the hero, and the handwritten note in it.
+  headline: "It finds the leads, writes the first email and follows up.",
+  aside: "every deal on one board",
   group: "products",
   color: "#7C3AED",
   logo,

@@ -26,6 +26,12 @@ import team from "../../assets/projects/offerloop/linkedin/semester-3.jpg";
 export default {
   id: "offerloop",
   title: "Offerloop",
+  // The carousel: a short line under the name, and the colour its page opens on.
+  line: "Professional networks for college students",
+  page: "#0b1f5c",
+  // Its page: the headline under the hero, and the handwritten note in it.
+  headline: "A professional network, built from the clubs you're already in.",
+  aside: "one swipe drafts the email",
   group: "products",
   color: "#4F8EF7",
   logo,

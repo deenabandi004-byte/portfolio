@@ -5,6 +5,12 @@ import odds from "../../assets/projects/edge-finder/odds.jpg";
 export default {
   id: "edge-finder",
   title: "Edge Finder",
+  // The carousel: a short line under the name, and the colour its page opens on.
+  line: "Arbitrage and +EV trades on prediction markets",
+  page: "#04140f",
+  // Its page: the headline under the hero, and the handwritten note in it.
+  headline: "Prices better than what the sharp sportsbooks say is fair.",
+  aside: "runs around the clock",
   group: "products",
   color: "#10B981",
   logo,

@@ -25,6 +25,7 @@ export default function Tabs({ parts, color, metrics }) {
             <button
               key={t.id}
               role="tab"
+              className="tab-chip"
               aria-selected={on}
               onClick={() => select(t.id)}
               style={{ all: "unset", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 8, padding: "8px 16px", borderRadius: 8, fontFamily: FONTS.sans, fontSize: 13.5, fontWeight: 500, color: on ? "#fff" : "var(--ink-2)", background: on ? "var(--ink)" : "var(--surface)", border: "1px solid transparent", transition: "all 0.2s ease" }}
@@ -56,7 +57,7 @@ export default function Tabs({ parts, color, metrics }) {
           )}
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
             {tab.cta && (
-              <a href={tab.cta.href} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "10px 18px", borderRadius: 10, background: "var(--cardinal)", color: "#fff", fontFamily: FONTS.sans, fontSize: 13, fontWeight: 600, textDecoration: "none" }}>
+              <a href={tab.cta.href} target="_blank" rel="noopener noreferrer" className="tab-cta" style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "10px 18px", borderRadius: 10, background: "var(--cardinal)", color: "#fff", fontFamily: FONTS.sans, fontSize: 13, fontWeight: 600, textDecoration: "none" }}>
                 {tab.cta.label} <Arrow dir="upRight" size={14} />
               </a>
             )}

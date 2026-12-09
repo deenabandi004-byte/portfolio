@@ -9,7 +9,7 @@ const errors = [];
 const ids = new Set();
 const groupIds = new Set(GROUPS.map((g) => g.id));
 
-if (PROJECTS.length !== 8) errors.push(`expected 8 projects, got ${PROJECTS.length}`);
+if (PROJECTS.length !== 10) errors.push(`expected 10 projects, got ${PROJECTS.length}`);
 for (const p of PROJECTS) {
   if (ids.has(p.id)) errors.push(`duplicate id ${p.id}`);
   ids.add(p.id);

@@ -2,6 +2,13 @@
 export default {
   id: "support-agent",
   title: "Agentic Customer Support",
+  // The carousel: a short line under the name, and the colour its page opens on.
+  line: "Agents that answer the support inbox",
+  navName: "Support Agent",
+  page: "#1a080c",
+  // Its page: the headline under the hero, and the handwritten note in it.
+  headline: "Agents trained in their own Slack channels.",
+  aside: "it watches the session first",
   group: "customer",
   color: "#FB7185",
   logo: null, // TODO real mark; a lettermark renders until then

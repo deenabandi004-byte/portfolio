@@ -1,6 +1,6 @@
-// One family, Archivo, in two roles. Colours come from the headshot: navy from
-// the suit, cardinal from the tie (and from USC), white for the page.
-export const FONTS = { sans: "'Archivo', system-ui, sans-serif", small: "'Archivo', system-ui, sans-serif" };
+// One family, Geist, in two roles (loaded in index.html). Colours come from the
+// headshot: navy from the suit, cardinal from the tie (and from USC), white for the page.
+export const FONTS = { sans: "'Geist', system-ui, sans-serif", small: "'Geist', system-ui, sans-serif" };
 export const EASE = [0.16, 1, 0.3, 1];
 
 export const NAVY = "#0F1C2E";

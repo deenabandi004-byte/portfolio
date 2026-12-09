@@ -7,6 +7,12 @@ import palette from "../../assets/projects/marketing-tracker/palette.jpg";
 export default {
   id: "marketing-tracker",
   title: "Marketing Tracker",
+  // The carousel: a short line under the name, and the colour its page opens on.
+  line: "Every marketing channel on one dashboard",
+  page: "#06150f",
+  // Its page: the headline under the hero, and the handwritten note in it.
+  headline: "The dashboard three co-founders check every day.",
+  aside: "every channel, one screen",
   group: "growth",
   color: "#10B981",
   logo: null, // TODO real mark; a lettermark renders until then

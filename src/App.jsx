@@ -1,15 +1,12 @@
 import { useEffect } from "react";
-import { Routes, Route, useLocation } from "react-router-dom";
-import Nav from "./components/Nav.jsx";
-import Backdrop from "./components/Backdrop.jsx";
-import Footer from "./components/Footer.jsx";
-import Home from "./pages/Home.jsx";
+import { Routes, Route, Navigate, Outlet, Link, useLocation, useParams } from "react-router-dom";
+import Arc from "./pages/Arc.jsx";
 import About from "./pages/About.jsx";
-import Projects from "./pages/Projects.jsx";
-import Project from "./pages/Project.jsx";
 import Resume from "./pages/Resume.jsx";
 import NotFound from "./pages/NotFound.jsx";
-import { FONTS } from "./styles/tokens.js";
+import { getProject } from "./data/projects/index.js";
+import { ArrowLeft } from "./arc/icons.jsx";
+import "./arc/arc.css";
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -23,31 +20,39 @@ function ScrollToTop() {
   return null;
 }
 
-export default function App() {
+// The written pages (About, the résumé page, not-found) share the home page's
+// dark look: one column on black, and a pill that leads back to the projects.
+function Page({ children }) {
   useEffect(() => {
-    const link = document.createElement("link");
-    link.href = "https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap";
-    link.rel = "stylesheet";
-    document.head.appendChild(link);
+    document.documentElement.classList.add("dark-on");
+    return () => document.documentElement.classList.remove("dark-on");
   }, []);
-
   return (
-    <div style={{ minHeight: "100vh", color: "var(--ink)", fontFamily: FONTS.sans, display: "flex", flexDirection: "column", position: "relative" }}>
-      <Backdrop />
-      <Nav />
+    <div className="dark-page">
       <ScrollToTop />
-      <main style={{ flex: 1, position: "relative", zIndex: 1, overflowX: "clip" }}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/about" element={<About />} />
-          {/* must sit above /:projectId, which would otherwise swallow "resume" */}
-          <Route path="/resume" element={<Resume />} />
-          <Route path="/:projectId" element={<Project />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </main>
-      <Footer />
+      <Link to="/" className="sheet-back"><ArrowLeft size={16} /> All projects</Link>
+      <main>{children ?? <Outlet />}</main>
     </div>
+  );
+}
+
+// `/` is the ribbon; `/offerloop` is the ribbon with that project open on it.
+function Home() {
+  const { projectId } = useParams();
+  if (projectId && !getProject(projectId)) return <Page><NotFound /></Page>;
+  return <Arc />;
+}
+
+export default function App() {
+  return (
+    <Routes>
+      <Route element={<Page />}>
+        <Route path="/about" element={<About />} />
+        <Route path="/resume" element={<Resume />} />
+      </Route>
+      <Route path="/projects" element={<Navigate to="/" replace />} />
+      <Route path="/:projectId?" element={<Home />} />
+      <Route path="*" element={<Page><NotFound /></Page>} />
+    </Routes>
   );
 }

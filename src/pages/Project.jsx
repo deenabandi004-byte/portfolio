@@ -1,146 +1,160 @@
+import { motion, useReducedMotion } from "motion/react";
 import AwardText from "../components/AwardText.jsx";
-import { useParams, Link } from "react-router-dom";
-import { getProject, neighbours, statsOf } from "../data/projects/index.js";
-import { GROUPS } from "../data/site.js";
-import Reveal from "../components/Reveal.jsx";
-import StatusPill from "../components/StatusPill.jsx";
-import Logo from "../components/Logo.jsx";
-import Arrow from "../components/Arrow.jsx";
+import { statsOf } from "../data/projects/index.js";
 import BrandMark from "../components/BrandMark.jsx";
-import Platforms from "../components/Platforms.jsx";
+import { PlatformTiles } from "../components/Platforms.jsx";
 import Tabs from "../components/Tabs.jsx";
-import Outcomes from "../components/Outcomes.jsx";
-import Details from "../components/Details.jsx";
 import Gallery from "../components/Gallery.jsx";
-import NotFound from "./NotFound.jsx";
-import { FONTS, CONTAINER, BUTTON_PRIMARY, BUTTON_GHOST } from "../styles/tokens.js";
+import TechPill from "../components/TechPill.jsx";
+import Arrow from "../components/Arrow.jsx";
 
-function Section({ label, children }) {
+const MotionDiv = motion.div;
+const OUT = [0.22, 1, 0.36, 1];
+
+// Rises in as it scrolls into view.
+function Rise({ children, delay = 0, className }) {
+  const reduce = useReducedMotion();
+  if (reduce) return <div className={className}>{children}</div>;
   return (
-    <div style={{ marginTop: 56, paddingTop: 28, borderTop: "1px solid var(--line)" }}>
-      <h2 style={{ fontFamily: FONTS.sans, fontSize: 22, fontWeight: 700, letterSpacing: "-0.01em", margin: "0 0 20px" }}>{label}</h2>
+    <MotionDiv className={className} initial={{ opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-40px" }} transition={{ duration: 0.7, delay, ease: OUT }}>
       {children}
-    </div>
+    </MotionDiv>
   );
 }
 
-export default function Project() {
-  const { projectId } = useParams();
-  const project = getProject(projectId);
-  if (!project) return <NotFound />;
+// A section's name, in the project's colour.
+const Heading = ({ children }) => <h3 className="body-heading">{children}</h3>;
 
-  const group = GROUPS.find((g) => g.id === project.group);
-  const { prev, next } = neighbours(project.id);
+// The numbers, large and in the project's colour, each over its label.
+function Stats({ stats }) {
+  const reduce = useReducedMotion();
+  return (
+    <dl className={`body-stats${stats.length === 4 ? " four" : ""}`}>
+      {stats.map((stat, i) => (
+        <MotionDiv key={stat.label} initial={reduce ? false : { opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 + 0.12 * i, duration: 0.7 }}>
+          <dt>{stat.label}</dt>
+          <dd>{stat.value}</dd>
+        </MotionDiv>
+      ))}
+    </dl>
+  );
+}
+
+/**
+ * Everything about a project below its hero (arc/Sheet.jsx): the headline and
+ * what it is, what it ships as, the numbers, then the sections, and the links
+ * at the end.
+ */
+export default function ProjectBody({ project }) {
   const HeaderExtra = project.HeaderExtra;
   const Story = project.Story;
-  const buttons = [
-    project.links.live && { href: project.links.live, label: "Visit the site" },
-    project.links.appStore && { href: project.links.appStore, label: "App Store", mark: "apple" },
-    project.links.chromeStore && { href: project.links.chromeStore, label: "Chrome Web Store", mark: "chrome" },
-    project.links.repo && { href: project.links.repo, label: "Source", mark: "github" },
-  ].filter(Boolean);
+  const stats = statsOf(project);
+  const details = project.details;
   const hasParts = project.parts && project.parts.length >= 2;
+  const links = [
+    project.links.live && { href: project.links.live, label: "Visit the site" },
+    project.links.appStore && { href: project.links.appStore, label: "View on the App Store", mark: "apple" },
+    project.links.chromeStore && { href: project.links.chromeStore, label: "Chrome Web Store", mark: "chrome" },
+    project.links.repo && { href: project.links.repo, label: "Source on GitHub", mark: "github" },
+  ].filter(Boolean);
 
   return (
-    <article style={{ ...CONTAINER, padding: "56px 32px 80px" }}>
-      <Reveal>
-        <Link to="/projects" style={{ fontFamily: FONTS.sans, fontSize: 14, fontWeight: 500, color: "var(--muted)", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 8 }}><Arrow dir="left" size={14} /> All projects</Link>
-      </Reveal>
+    <article className="body">
+      <Rise delay={0.3}>
+        <h2 className="body-headline">{project.headline}</h2>
+        <p className="body-intro">{project.oneLiner}</p>
+      </Rise>
 
-      <header style={{ marginTop: 28, position: "relative" }}>
-        <Reveal delay={40}>
-          <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap", marginBottom: 14 }}>
-            <StatusPill text={project.status} />
-            {project.award && <StatusPill text={<AwardText text={project.award} />} />}
-            {project.draft && project.status !== "Draft" && <StatusPill text="Draft" />}
-            <span style={{ fontFamily: FONTS.sans, fontSize: 14, color: "var(--muted)" }}>
-              {group?.title}. {project.role}, since {project.started}
-            </span>
-          </div>
-        </Reveal>
-        <Reveal delay={100}>
-          <h1 style={{ fontFamily: FONTS.sans, fontSize: "clamp(40px, 5.5vw, 56px)", fontWeight: 800, color: "var(--ink)", margin: "16px 0 0", letterSpacing: "-0.03em", lineHeight: 1.05, display: "flex", alignItems: "center", gap: 18, flexWrap: "wrap" }}>
-            <Logo project={project} size={52} radius={12} />
-            {project.title}
-          </h1>
-        </Reveal>
-        <Reveal delay={160}>
-          <p style={{ fontFamily: FONTS.sans, fontSize: 19, color: "var(--ink-2)", margin: "16px 0 0", maxWidth: "60ch", lineHeight: 1.5 }}>{project.oneLiner}</p>
-        </Reveal>
-        <Reveal delay={190}>
-          <div style={{ marginTop: 20 }}><Platforms keys={project.platforms} size="m" /></div>
-        </Reveal>
-        {(buttons.length > 0 || project.links.repoPrivate) && (
-          <Reveal delay={220}>
-            <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center", marginTop: 28 }}>
-              {buttons.map((b, i) => (
-                <a key={b.label} href={b.href} target="_blank" rel="noopener noreferrer" className={i === 0 ? "btn-primary" : "btn-ghost"} style={i === 0 ? BUTTON_PRIMARY : BUTTON_GHOST}>
-                  {b.mark ? <BrandMark name={b.mark} size={17} /> : null}
-                  {b.label} <Arrow dir="upRight" />
-                </a>
-              ))}
-              {!project.links.repo && project.links.repoPrivate && (
-                <span style={{ display: "inline-flex", alignItems: "center", gap: 7, padding: "0 6px", fontFamily: FONTS.sans, fontSize: 14, fontWeight: 500, color: "var(--muted)" }}>
-                  <BrandMark name="github" size={17} /> GitHub · private repo
-                </span>
-              )}
-            </div>
-          </Reveal>
-        )}
-        {HeaderExtra && (
-          <Reveal delay={260}>
-            <div style={{ marginTop: 36 }}><HeaderExtra color={project.color} /></div>
-          </Reveal>
-        )}
-      </header>
+      <p className="body-status">
+        Status: {project.status} · {project.role}{project.started && <>, since {project.started}</>}
+        {project.award && <> · <AwardText text={project.award} /></>}
+      </p>
 
-      {project.draft && (
-        <Reveal delay={200}>
-          <div style={{ marginTop: 40, border: "1px dashed var(--line-strong)", borderRadius: 10, padding: "18px 20px" }}>
-            <p style={{ fontFamily: FONTS.sans, fontSize: 14, color: "var(--muted)", margin: 0, lineHeight: 1.6 }}>
-              This page is a placeholder. Outcomes, details and media are still to come.
-            </p>
-          </div>
-        </Reveal>
-      )}
+      <PlatformTiles keys={project.platforms} />
+
+      {stats.length > 0 && <Stats stats={stats} />}
+      {project.outcomes?.summary && <Rise><p className="body-summary">{project.outcomes.summary}</p></Rise>}
+
+      {HeaderExtra && <Rise className="body-extra"><HeaderExtra color={project.color} /></Rise>}
 
       {Story && (
-        <Section label={project.storyLabel || "What it does"}>
-          <Story />
-        </Section>
+        <>
+          <Heading>{project.storyLabel || "What it does"}</Heading>
+          <div className="body-block"><Story /></div>
+        </>
       )}
 
       {hasParts && (
-        <Section label={project.partsLabel || "Parts"}>
-          <Tabs parts={project.parts} color={project.color} metrics={statsOf(project)} />
-        </Section>
+        <>
+          <Heading>{project.partsLabel || "Parts"}</Heading>
+          <div className="body-block"><Tabs parts={project.parts} color={project.color} metrics={stats} /></div>
+        </>
       )}
 
-      {(statsOf(project).length > 0 || project.outcomes?.summary) && (
-        <Section label="Outcomes">
-          <Outcomes outcomes={{ ...project.outcomes, metrics: statsOf(project) }} />
-        </Section>
-      )}
+      {details && (
+        <>
+          <div className="body-pairs">
+            <Rise>
+              <div className="body-pair">
+                <h3>The problem</h3>
+                <p>{details.problem}</p>
+              </div>
+            </Rise>
+            <Rise delay={0.08}>
+              <div className="body-pair">
+                <h3>How it works</h3>
+                <p>{details.how}</p>
+              </div>
+            </Rise>
+          </div>
 
-      {project.details && (
-        <Section label="Details">
-          <Details details={project.details} />
-        </Section>
+          {details.decisions?.length > 0 && (
+            <>
+              <Heading>Key decisions</Heading>
+              <ol className="body-steps">
+                {details.decisions.map((decision, i) => (
+                  <li key={i}>
+                    <Rise delay={0.06 * i}>
+                      <span>{i + 1}</span>
+                      <p>{decision}</p>
+                    </Rise>
+                  </li>
+                ))}
+              </ol>
+            </>
+          )}
+
+          {details.stack?.length > 0 && (
+            <>
+              <Heading>Built with</Heading>
+              <div className="body-block">{details.stack.map((name) => <TechPill key={name} name={name} />)}</div>
+            </>
+          )}
+        </>
       )}
 
       {project.gallery?.length > 0 && (
-        <Section label="Gallery">
-          <Gallery items={project.gallery} />
-        </Section>
+        <>
+          <Heading>Gallery</Heading>
+          <div className="body-block"><Gallery items={project.gallery} /></div>
+        </>
       )}
 
-      <Reveal>
-        <nav style={{ marginTop: 80, paddingTop: 28, borderTop: "1px solid var(--line)", display: "flex", justifyContent: "space-between", gap: 16, flexWrap: "wrap" }}>
-          <Link to={`/${prev.id}`} className="btn-ghost" style={BUTTON_GHOST}><Arrow dir="left" size={15} /> {prev.title}</Link>
-          <Link to="/projects" style={{ fontFamily: FONTS.sans, fontSize: 14, color: "var(--muted)", textDecoration: "none", alignSelf: "center" }}>All projects</Link>
-          <Link to={`/${next.id}`} className="btn-ghost" style={BUTTON_GHOST}>{next.title} <Arrow dir="right" size={15} /></Link>
-        </nav>
-      </Reveal>
+      {(links.length > 0 || project.links.repoPrivate) && (
+        <div className="body-links">
+          {links.map((link, i) => (
+            <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className={i === 0 ? "pill-solid" : "pill-line"}>
+              {link.mark ? <BrandMark name={link.mark} size={16} /> : null}
+              {link.label} <Arrow dir="upRight" size={14} stroke={2.25} />
+            </a>
+          ))}
+          {!project.links.repo && project.links.repoPrivate && (
+            <span className="body-private"><BrandMark name="github" size={16} /> GitHub · private repo</span>
+          )}
+        </div>
+      )}
+
+      {project.draft && <p className="body-note">This page is a placeholder. Outcomes, details and media are still to come.</p>}
     </article>
   );
 }

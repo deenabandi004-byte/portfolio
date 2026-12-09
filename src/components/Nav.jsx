@@ -13,7 +13,6 @@ export default function Nav() {
       <Link to="/" style={{ fontFamily: FONTS.sans, fontSize: 18, fontWeight: 800, letterSpacing: "-0.02em", color: "#fff", textDecoration: "none" }}>Nicholas Wittig</Link>
       <div className="nav-center" style={{ display: "flex", gap: 28, alignItems: "center" }}>
         <NavLink to="/" end className={({ isActive }) => `nav-link${isActive ? " active" : ""}`} style={link}>Home</NavLink>
-        <NavLink to="/projects" className={({ isActive }) => `nav-link${isActive ? " active" : ""}`} style={link}>Projects</NavLink>
         <NavLink to="/about" className={({ isActive }) => `nav-link${isActive ? " active" : ""}`} style={link}>About</NavLink>
         <NavLink to={LINKS.resume} className={({ isActive }) => `nav-link${isActive ? " active" : ""}`} style={link}>Resume</NavLink>
       </div>

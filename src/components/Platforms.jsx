@@ -13,6 +13,23 @@ const ICON = {
 };
 const LABEL = { web: "Web app", site: "Website", ios: "iOS app", extension: "Chrome extension", mcp: "MCP server", api: "Backend API", internal: "Internal tool", shortcut: "Shortcut" };
 
+/** The same list as white tiles with a name beside each, for a project's dark page. */
+export function PlatformTiles({ keys = [] }) {
+  if (!keys.length) return null;
+  return (
+    <ul className="tiles">
+      {keys.map((k, i) => (
+        <li key={k} style={{ animationDelay: `${0.3 + 0.07 * i}s` }}>
+          <span className="tile">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICON[k]}</svg>
+          </span>
+          <span>{LABEL[k] || k}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function Platforms({ keys = [], size = "s", color = "var(--ink-2)" }) {
   if (!keys.length) return null;
   const small = size === "s";

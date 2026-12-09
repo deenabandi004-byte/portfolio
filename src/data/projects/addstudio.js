@@ -22,6 +22,12 @@ import ToolTiles from "../../components/addstudio/ToolTiles.jsx";
 export default {
   id: "addstudio",
   title: "AddStudio",
+  // The carousel: a short line under the name, and the colour its page opens on.
+  line: "Prompt-driven ad videos for Offerloop",
+  page: "#17120a",
+  // Its page: the headline under the hero, and the handwritten note in it.
+  headline: "Ad videos for people who have never edited one.",
+  aside: "prompt in, ad out",
   group: "growth",
   color: "#F59E0B",
   logo: null, // TODO real mark; a lettermark renders until then

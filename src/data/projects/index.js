@@ -7,9 +7,10 @@ import mirror from "./mirror.js";
 import edgeFinder from "./edge-finder.js";
 import supportAgent from "./support-agent.js";
 import launchCrm from "./launch-crm.js";
+import killCall from "./kill-call.js";
 
 // Display order. Groups are read from each project.
-export const PROJECTS = [offerloop, crosspost, mirror, edgeFinder, launchCrm, addstudio, marketingTracker, memoryVault, supportAgent];
+export const PROJECTS = [offerloop, killCall, crosspost, mirror, edgeFinder, launchCrm, addstudio, marketingTracker, memoryVault, supportAgent];
 
 export const getProject = (id) => PROJECTS.find((p) => p.id === id);
 

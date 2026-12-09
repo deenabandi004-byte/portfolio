@@ -11,6 +11,12 @@ import steps from "../../assets/projects/mirror/steps.jpg";
 export default {
   id: "mirror",
   title: "Mirror",
+  // The carousel: a short line under the name, and the colour its page opens on.
+  line: "AI-visibility monitoring for small businesses",
+  page: "#04161b",
+  // Its page: the headline under the hero, and the handwritten note in it.
+  headline: "See what AI says about your business, and fix what it gets wrong.",
+  aside: "what does ChatGPT say about you?",
   group: "products",
   color: "#22D3EE",
   logo,
@@ -19,6 +25,7 @@ export default {
   started: "Jul 2026",
   platforms: ["web", "site"],
   role: "Builder",
+  award: "School project",
   period: "2026",
   links: { live: "https://mirror-nick-44d6.vercel.app", repo: "https://github.com/nwittig42/mirror", appStore: "", chromeStore: "" },
   parts: [],
