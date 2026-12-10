@@ -20,8 +20,8 @@ export default {
   group: "products",
   color: "#22D3EE",
   logo,
-  oneLiner: "AI-visibility monitoring for small businesses. See how often ChatGPT, Claude and the other AI assistants recommend you, and fix what they get wrong.",
-  status: "Beta testing",
+  oneLiner: "A live AI-visibility monitoring product for small businesses, with 10 business users. See how often ChatGPT, Claude and the other AI assistants recommend you, and fix what they get wrong.",
+  status: "Live",
   started: "Jul 2026",
   platforms: ["web", "site"],
   role: "Builder",
@@ -31,11 +31,12 @@ export default {
   parts: [],
   outcomes: {
     metrics: [
+      { label: "Business users", value: "10", headline: true },
       { label: "AI engines supported", value: "6" },
       { label: "Asks per question, per engine", value: "3" },
       { label: "Scan cadence", value: "Weekly" },
     ],
-    summary: "Deployed and scanning every week. It began as a tool for aesthetic medical practices and was rebuilt in October 2026 to work for any business.",
+    summary: "A real, live product. I grew it over the semester and acquired 10 business users. Deployed and scanning every week. It began as a tool for aesthetic medical practices and was rebuilt in October 2026 to work for any business.",
   },
   details: {
     problem: "A customer asks ChatGPT who to hire and gets an answer nobody at the business has ever seen. Sometimes the business is not named at all, and sometimes what is said about it is wrong. The business has no way to know either.",
