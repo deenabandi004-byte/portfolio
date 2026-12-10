@@ -24,6 +24,12 @@ export default {
   period: "2026 to Present",
   links: { live: "", repo: "", repoPrivate: true, appStore: "", chromeStore: "" },
   parts: [],
+  // What its card shows: the results of the marketing it tracks.
+  cardStats: [
+    { value: "3,200+", label: "Reddit threads tracked" },
+    { value: "72.5K", label: "TikTok views tracked" },
+    { value: "14", label: "Channels on one screen" },
+  ],
   outcomes: {
     metrics: [
       { label: "Views", value: "10" },

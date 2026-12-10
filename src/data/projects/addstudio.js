@@ -18,6 +18,15 @@ import newsHookPoster from "../../assets/projects/addstudio/videos/news-hook-pos
 import yetiDrum from "../../assets/projects/addstudio/videos/yeti-drum.mp4";
 import yetiDrumPoster from "../../assets/projects/addstudio/videos/yeti-drum-poster.jpg";
 import ToolTiles from "../../components/addstudio/ToolTiles.jsx";
+import tool0 from "../../assets/projects/addstudio/tools/claude.png";
+import tool1 from "../../assets/projects/addstudio/tools/remotion.png";
+import tool2 from "../../assets/projects/addstudio/tools/react.svg";
+import tool3 from "../../assets/projects/addstudio/tools/higgsfield.png";
+import tool4 from "../../assets/projects/addstudio/tools/figma.svg";
+import tool5 from "../../assets/projects/addstudio/tools/typescript.svg";
+import tool6 from "../../assets/projects/addstudio/tools/slidev.png";
+import tool7 from "../../assets/projects/addstudio/tools/playwright.svg";
+import tool8 from "../../assets/projects/addstudio/tools/ffmpeg.svg";
 
 export default {
   id: "addstudio",
@@ -39,6 +48,14 @@ export default {
   period: "2026",
   links: { live: "", repo: "https://github.com/nwittig42/offerloop-ad-studio", appStore: "", chromeStore: "" },
   HeaderExtra: ToolTiles,
+  // Its card: the whole studio window, and every tool the pipeline runs on.
+  // Runway has no logo file in the project yet, so it shows as a name.
+  cardWhole: true,
+  marks: [{ src: tool0, alt: "Claude" }, { src: tool1, alt: "Remotion" }, { src: tool2, alt: "React" }, { src: tool3, alt: "Higgsfield" }, { src: tool4, alt: "Figma" }, { src: tool5, alt: "TypeScript" }, { src: tool6, alt: "Slidev" }, { src: tool7, alt: "Playwright" }, { src: tool8, alt: "ffmpeg" }, { alt: "Runway" }],
+  cardStats: [
+    { value: "23", label: "Videos rendered" },
+    { value: "20", label: "Stills rendered" },
+  ],
   Cover: ToolTiles,
   parts: [],
   outcomes: {

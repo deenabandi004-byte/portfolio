@@ -15,21 +15,32 @@ import shotItem from "../../assets/crosspost/shots/item.jpg";
 import RecipeDiagram from "../../components/crosspost/RecipeDiagram.jsx";
 import MarketplaceRow from "../../components/crosspost/MarketplaceRow.jsx";
 
+import mk_ebay from "../../assets/crosspost/platforms/ebay.png";
+import mk_facebook_marketplace from "../../assets/crosspost/platforms/facebook_marketplace.png";
+import mk_craigslist from "../../assets/crosspost/platforms/craigslist.png";
+import mk_poshmark from "../../assets/crosspost/platforms/poshmark.png";
+import mk_depop from "../../assets/crosspost/platforms/depop.png";
+import mk_mercari from "../../assets/crosspost/platforms/mercari.png";
+import mk_offerup from "../../assets/crosspost/platforms/offerup.png";
+
 export default {
   id: "crosspost",
   title: "Crosspost",
   // The carousel: a short line under the name, and the colour its page opens on.
-  line: "One photo, listed on eleven marketplaces",
+  line: "One photo. Agents list it, negotiate and sell it for you.",
   page: "#1c0507",
   // Its page: the headline under the hero, and the handwritten note in it.
-  headline: "One photo to sell.",
+  headline: "Take one photo. We list it and sell it for you.",
   aside: "eleven marketplaces at once",
   group: "products",
   color: "#EE0313",
   logo,
-  oneLiner: "Photograph an item once and it gets listed on eleven marketplaces at the same time. Agents then negotiate for you, close the deal and notify you when it's done. One photo to sell.",
+  oneLiner: "You take one photo of what you want to sell. Crosspost drafts the post from it, writing the listing and generating the other photos, and its agents go out and list it on eleven marketplaces. When a buyer shows interest, the agents negotiate and close the sale on your behalf.",
   status: "In development",
   award: "Hackathon project · won $1,000",
+  // Logos shown on its card: some of the marketplaces it posts to.
+  marks: [{ src: mk_ebay, alt: "eBay" }, { src: mk_facebook_marketplace, alt: "Facebook Marketplace" }, { src: mk_craigslist, alt: "Craigslist" }, { src: mk_poshmark, alt: "Poshmark" }, { src: mk_depop, alt: "Depop" }, { src: mk_mercari, alt: "Mercari" }, { src: mk_offerup, alt: "OfferUp" }],
+  marksMore: "+4",
   started: "Jul 2026",
   platforms: ["web", "extension", "ios", "api"],
   role: "Builder",

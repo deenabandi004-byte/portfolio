@@ -6,7 +6,7 @@ export default {
   id: "edge-finder",
   title: "Edge Finder",
   // The carousel: a short line under the name, and the colour its page opens on.
-  line: "Arbitrage and +EV trades on prediction markets",
+  line: "An agent that trades arbitrage and +EV on prediction markets",
   page: "#04140f",
   // Its page: the headline under the hero, and the handwritten note in it.
   headline: "Prices better than what the sharp sportsbooks say is fair.",
@@ -16,7 +16,8 @@ export default {
   logo,
   logoFit: "contain",
   logoBg: "#0B1220",
-  oneLiner: "A trading engine that runs around the clock, looking for arbitrage and positive-EV trades on Kalshi and Polymarket US: sports prices better than what the sharp sportsbooks say is fair.",
+  award: "Agent-driven",
+  oneLiner: "An agent-driven trading engine that runs around the clock, looking for arbitrage and positive-EV trades on Kalshi and Polymarket US: sports prices better than what the sharp sportsbooks say is fair.",
   status: "Live",
   started: "Dec 2025",
   platforms: ["api", "web"],

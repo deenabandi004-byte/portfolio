@@ -1,6 +1,5 @@
 import { motion, useReducedMotion } from "motion/react";
 import AwardText from "../components/AwardText.jsx";
-import { statsOf } from "../data/projects/index.js";
 import BrandMark from "../components/BrandMark.jsx";
 import { PlatformTiles } from "../components/Platforms.jsx";
 import Tabs from "../components/Tabs.jsx";
@@ -48,7 +47,7 @@ function Stats({ stats }) {
 export default function ProjectBody({ project }) {
   const HeaderExtra = project.HeaderExtra;
   const Story = project.Story;
-  const stats = statsOf(project);
+  const stats = project.outcomes?.metrics || [];
   const details = project.details;
   const hasParts = project.parts && project.parts.length >= 2;
   const links = [

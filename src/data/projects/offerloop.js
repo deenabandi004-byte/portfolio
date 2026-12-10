@@ -40,6 +40,7 @@ export default {
   started: "Aug 2025",
   platforms: ["web", "ios", "extension", "mcp", "site"],
   role: "Co-Founder & CEO",
+  award: "1st of 255 · New Venture Seed Competition",
   period: "Aug 2025 to Present",
   links: { live: "https://www.offerloop.ai/", repo: "https://github.com/nwittig42/Final_offerloop", appStore: "https://apps.apple.com/us/app/offerloop/id6789441106", chromeStore: "https://chromewebstore.google.com/detail/offerloop/aabnjgecmobcnnhkilbeocggbmgilpcl" },
   Story,
