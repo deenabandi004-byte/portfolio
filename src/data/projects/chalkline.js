@@ -3,6 +3,8 @@ import hero from "../../assets/projects/chalkline/hero.jpg";
 import hero2 from "../../assets/projects/chalkline/hero2.jpg";
 import camera from "../../assets/projects/chalkline/camera.jpg";
 import map from "../../assets/projects/chalkline/map.jpg";
+import filmToPlay from "../../assets/projects/chalkline/film-to-play.jpg";
+import play053 from "../../assets/projects/chalkline/play-053.jpg";
 import tracked138 from "../../assets/projects/chalkline/tracked-138.mp4";
 import tracked138Poster from "../../assets/projects/chalkline/tracked-138-poster.jpg";
 import tracked053 from "../../assets/projects/chalkline/tracked-053.mp4";
@@ -52,7 +54,9 @@ export default {
   },
   gallery: [
     { type: "video", src: tracked138, poster: tracked138Poster, animateCover: true, caption: "Real tracking output on game film: every ring is a player the system found and placed on the field, coloured by team. It also rings some of the bench, which is one of the errors. Film: a public high school game from YouTube" },
+    { type: "image", src: filmToPlay, alt: "A frame of film beside the play diagram drawn from it", caption: "The same play, traced out: the tool named it Gun Trips Right, called it a pass and drew the routes it saw (bubble, slant, drag). This is the one formation name that matched the film", fit: "contain" },
     { type: "video", src: tracked053, poster: tracked053Poster, caption: "A second play with the tracking drawn on" },
+    { type: "image", src: play053, alt: "The play diagram for the second clip", caption: "The diagram for the second clip. The routes are tangled near the line, which is what a yard or two of position error looks like", fit: "contain" },
     { type: "image", src: hero, alt: "A play as the camera saw it and the same play from above", caption: "One play, twice: the field and players as the camera saw them, and the same moment redrawn from above with two and a half seconds of movement", fit: "contain" },
     { type: "image", src: map, alt: "Top-down play map", caption: "The top-down map: each ring is a tracked player at the snap, the dashed line is the line of scrimmage", fit: "contain" },
     { type: "image", src: camera, alt: "The field model in the camera's view", caption: "The field model laid back into the camera's view. Getting this grid to sit on the painted lines is the hard part", fit: "contain" },
