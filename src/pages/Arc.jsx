@@ -24,6 +24,14 @@ const CONTACT = [
 const DRAWN = ["support-agent", "memory-vault", "kill-call"];
 const two = (n) => String(n).padStart(2, "0");
 
+// React does not write the muted attribute, and some browsers will not autoplay
+// without it, so the card's video is muted and started by hand as it mounts.
+const startMuted = (el) => {
+  if (!el) return;
+  el.muted = true;
+  el.play?.().catch(() => {});
+};
+
 // One project as a poster: its name, what it is, its first number, its screen.
 function Card({ project, onTop, onClick, innerRef }) {
   const cover = mediaOf(project);
@@ -71,7 +79,7 @@ function Card({ project, onTop, onClick, innerRef }) {
       {cover?.src && !drawn && (
         <span className={phone ? "deck-phone" : `deck-window${project.cardWhole ? " whole" : ""}`}>
           {onTop && video
-            ? <video src={video} poster={phone ? undefined : cover.src} autoPlay muted loop playsInline />
+            ? <video ref={startMuted} src={video} poster={phone ? undefined : cover.src} autoPlay muted loop playsInline />
             : !phone && <img src={cover.src} alt="" loading="lazy" />}
         </span>
       )}
