@@ -11,7 +11,7 @@ import killCall from "./kill-call.js";
 import chalkline from "./chalkline.js";
 
 // Display order. Groups are read from each project.
-export const PROJECTS = [offerloop, killCall, crosspost, mirror, edgeFinder, launchCrm, chalkline, addstudio, marketingTracker, memoryVault, supportAgent];
+export const PROJECTS = [offerloop, killCall, chalkline, crosspost, mirror, edgeFinder, launchCrm, addstudio, marketingTracker, memoryVault, supportAgent];
 
 export const getProject = (id) => PROJECTS.find((p) => p.id === id);
 

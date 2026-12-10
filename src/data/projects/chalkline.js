@@ -3,6 +3,10 @@ import hero from "../../assets/projects/chalkline/hero.jpg";
 import hero2 from "../../assets/projects/chalkline/hero2.jpg";
 import camera from "../../assets/projects/chalkline/camera.jpg";
 import map from "../../assets/projects/chalkline/map.jpg";
+import tracked138 from "../../assets/projects/chalkline/tracked-138.mp4";
+import tracked138Poster from "../../assets/projects/chalkline/tracked-138-poster.jpg";
+import tracked053 from "../../assets/projects/chalkline/tracked-053.mp4";
+import tracked053Poster from "../../assets/projects/chalkline/tracked-053-poster.jpg";
 
 export default {
   id: "chalkline",
@@ -47,6 +51,8 @@ export default {
     stack: ["Python", "OpenCV", "YOLO11 (Ultralytics)", "NumPy", "scikit-learn", "EasyOCR", "PySceneDetect", "Matplotlib", "pytest"],
   },
   gallery: [
+    { type: "video", src: tracked138, poster: tracked138Poster, animateCover: true, caption: "Real tracking output on game film: every ring is a player the system found and placed on the field, coloured by team. It also rings some of the bench, which is one of the errors. Film: a public high school game from YouTube" },
+    { type: "video", src: tracked053, poster: tracked053Poster, caption: "A second play with the tracking drawn on" },
     { type: "image", src: hero, alt: "A play as the camera saw it and the same play from above", caption: "One play, twice: the field and players as the camera saw them, and the same moment redrawn from above with two and a half seconds of movement", fit: "contain" },
     { type: "image", src: map, alt: "Top-down play map", caption: "The top-down map: each ring is a tracked player at the snap, the dashed line is the line of scrimmage", fit: "contain" },
     { type: "image", src: camera, alt: "The field model in the camera's view", caption: "The field model laid back into the camera's view. Getting this grid to sit on the painted lines is the hard part", fit: "contain" },

@@ -266,9 +266,34 @@ function Messages() {
   );
 }
 
+// Chalkline: a football field from above, a formation set on it, routes being drawn.
+const O_AT = [[760, 330], [760, 390], [760, 450], [760, 510], [760, 570], [760, 150], [735, 250], [735, 690], [760, 790], [640, 450], [640, 520]];
+const X_AT = [[820, 360], [820, 430], [820, 500], [820, 570], [900, 300], [900, 450], [900, 620], [860, 150], [870, 790], [1080, 330], [1090, 600]];
+const ROUTES = ["M760 150 H980 L1100 250", "M735 250 H900 L1010 120", "M735 690 H940 V560", "M760 790 H1040 L1180 700", "M640 520 Q700 640 860 700"];
+const cross = (x, y, r) => `M${x - r} ${y - r} L${x + r} ${y + r} M${x + r} ${y - r} L${x - r} ${y + r}`;
+function Field() {
+  return (
+    <>
+      <g opacity="0.45">
+        {list(11, (i) => <line key={i} x1={i * 160} y1="60" x2={i * 160} y2={H - 60} strokeWidth={i % 2 ? 1 : 2} />)}
+        <line x1="0" y1="60" x2={W} y2="60" strokeWidth="3" />
+        <line x1="0" y1={H - 60} x2={W} y2={H - 60} strokeWidth="3" />
+        {[330, 570].map((y) => list(50, (i) => <line key={`${y}-${i}`} x1={i * 32} y1={y - 7} x2={i * 32} y2={y + 7} />))}
+      </g>
+      <line x1="790" y1="60" x2="790" y2={H - 60} strokeDasharray="10 12" opacity="0.8" />
+      {ROUTES.map((d, k) => <path key={k} d={d} pathLength="1" className="m-draw long" style={delay(-k * 2.2)} />)}
+      <g opacity="0.85">
+        {O_AT.map(([x, y], i) => <circle key={i} cx={x} cy={y} r="15" className="m-soft" />)}
+        {X_AT.map(([x, y], i) => <path key={i} d={cross(x, y, 12)} strokeWidth="3" className="m-blink slow" style={delay(-rnd(i, 5) * 4)} />)}
+      </g>
+    </>
+  );
+}
+
 const MOTIFS = {
   offerloop: Network,
   "kill-call": Signal,
+  chalkline: Field,
   crosspost: Tiles,
   mirror: Reflection,
   "edge-finder": Prices,
