@@ -719,3 +719,11 @@ html.dark-on, html.dark-on body { background-color: #08080a; }
 @keyframes m-scan { from { transform: translateX(-10px); } to { transform: translateX(1760px); } }
 .m-rank { animation: m-rank 9s ease-in-out infinite; }
 @keyframes m-rank { 0%, 16% { transform: translateY(72px); } 24%, 40% { transform: translateY(48px); } 48%, 64% { transform: translateY(24px); } 72%, 94% { transform: translateY(0); } 100% { transform: translateY(72px); } }
+
+/* ==== Offerloop: a quieter background =========================================
+   Behind Offerloop only, the drawing is a faint texture, not a second thing to
+   read: the labelled cards are gone, the lines sit well back, and the big
+   number is turned down with them. Every other project keeps its own. */
+.motif[data-id="offerloop"] { --m: 0.2; }
+.motif[data-id="offerloop"] .m-pop { display: none; }
+.home:has(.motif[data-id="offerloop"]) .home-number { -webkit-text-stroke-color: color-mix(in srgb, var(--c) 13%, transparent); }
